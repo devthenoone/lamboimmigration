@@ -85,16 +85,16 @@ export default function Header() {
             <div className="flex flex-col gap-6 p-6">
                 <nav className="flex flex-col gap-4">
                     {navLinks.map((link) => (
-                        <Link
-                          key={link.href}
-                          href={link.href}
-                          className={cn(
-                            'text-lg font-medium transition-colors hover:text-foreground',
-                            pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
-                          )}
-                        >
-                          {link.label}
-                        </Link>
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className={cn(
+                          'text-lg font-medium transition-colors hover:text-foreground',
+                          pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
+                        )}
+                      >
+                        {link.label}
+                      </Link>
                     ))}
                 </nav>
               <div className="mt-auto flex flex-col gap-4">
