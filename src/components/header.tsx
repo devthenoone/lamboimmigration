@@ -14,7 +14,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Globe, ChevronDown, Mountain } from 'lucide-react';
 
 const navLinks = [
-  { href: '/', label: 'Home' },
+  { href: '/home', label: 'Home' },
   { href: '/explore', label: 'Explore' },
   { href: '/pathfinder', label: 'Pathfinder' },
   { href: '/lawyers', label: 'Lawyers' },
@@ -80,7 +80,7 @@ export default function Header() {
               </Link>
               <nav className="flex flex-col gap-4">
                 {navLinks.map((link) => (
-                  <Link key={link.href} href={link.href} onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-foreground hover:text-primary">
+                  <Link key={`mobile-${link.href}`} href={link.href} onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-foreground hover:text-primary">
                     {link.label}
                   </Link>
                 ))}
