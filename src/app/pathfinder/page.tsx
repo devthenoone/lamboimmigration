@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -9,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import Link from 'next/link';
 import { useState } from 'react';
 
-export default function PathfinderPage() {
+function PathfinderSteps() {
   const [step, setStep] = useState(1);
   const [goal, setGoal] = useState('');
 
@@ -117,7 +118,11 @@ export default function PathfinderPage() {
         return null;
     }
   };
+  
+  return renderStep();
+}
 
+export default function PathfinderPage() {
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="mb-12 text-center">
@@ -128,8 +133,8 @@ export default function PathfinderPage() {
       </div>
       <div className="mx-auto max-w-2xl">
         <Card className="min-h-[450px]">
-          {renderStep()}
-        </card>
+          <PathfinderSteps />
+        </Card>
       </div>
     </div>
   );
