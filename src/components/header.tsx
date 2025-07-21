@@ -22,44 +22,9 @@ const navLinks = [
     { href: '/document-identifier', label: 'Document AI' },
 ];
 
-function NavLinkItems({ isMobile = false }: { isMobile?: boolean }) {
+export default function Header() {
   const pathname = usePathname();
 
-  return (
-    <>
-      {navLinks.map((link) => {
-        const linkComponent = (
-          <Link
-            href={link.href}
-            className={cn(
-              'font-medium transition-colors hover:text-foreground',
-              isMobile ? 'text-lg' : 'text-sm',
-              pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
-            )}
-          >
-            {link.label}
-          </Link>
-        );
-
-        if (isMobile) {
-          return (
-            <SheetClose asChild key={`${link.href}-mobile`}>
-              {linkComponent}
-            </SheetClose>
-          );
-        }
-        
-        return (
-          <div key={link.href}>
-            {linkComponent}
-          </div>
-        )
-      })}
-    </>
-  );
-}
-
-export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
@@ -68,8 +33,20 @@ export default function Header() {
           <span className="font-headline text-xl font-bold text-primary">GlobalRoam</span>
         </Link>
 
+        {/* Desktop Navigation */}
         <nav className="hidden items-center gap-6 md:flex">
-          <NavLinkItems />
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn(
+                'text-sm font-medium transition-colors hover:text-foreground',
+                pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
@@ -96,6 +73,7 @@ export default function Header() {
           </Button>
         </div>
 
+        {/* Mobile Navigation */}
         <Sheet>
           <SheetTrigger asChild className="md:hidden">
             <Button variant="ghost" size="icon">
@@ -106,7 +84,19 @@ export default function Header() {
           <SheetContent side="right">
             <div className="flex flex-col gap-6 p-6">
                 <nav className="flex flex-col gap-4">
-                    <NavLinkItems isMobile={true} />
+                    {navLinks.map((link) => (
+                      <SheetClose asChild key={link.href}>
+                        <Link
+                          href={link.href}
+                          className={cn(
+                            'text-lg font-medium transition-colors hover:text-foreground',
+                            pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
+                          )}
+                        >
+                          {link.label}
+                        </Link>
+                      </SheetClose>
+                    ))}
                 </nav>
               <div className="mt-auto flex flex-col gap-4">
                   <SheetClose asChild>
