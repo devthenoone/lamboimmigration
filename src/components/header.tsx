@@ -22,6 +22,39 @@ const navLinks = [
   { href: '/document-identifier', label: 'Document AI' },
 ];
 
+function NavLinks() {
+  return (
+    <>
+      {navLinks.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          {link.label}
+        </Link>
+      ))}
+    </>
+  );
+}
+
+function MobileNavLinks({ onLinkClick }: { onLinkClick: () => void }) {
+  return (
+    <>
+      {navLinks.map((link) => (
+        <Link
+          key={`mobile-${link.href}`}
+          href={link.href}
+          onClick={onLinkClick}
+          className="text-lg font-medium text-foreground hover:text-primary"
+        >
+          {link.label}
+        </Link>
+      ))}
+    </>
+  );
+}
+
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -34,11 +67,7 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
-          {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-              {link.label}
-            </Link>
-          ))}
+          <NavLinks />
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
@@ -79,11 +108,7 @@ export default function Header() {
                 <span className="font-headline text-xl font-bold text-primary">Lambo Global Migration Services</span>
               </Link>
               <nav className="flex flex-col gap-4">
-                {navLinks.map((link) => (
-                  <Link key={`mobile-${link.href}`} href={link.href} onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-foreground hover:text-primary">
-                    {link.label}
-                  </Link>
-                ))}
+                <MobileNavLinks onLinkClick={() => setIsMobileMenuOpen(false)} />
               </nav>
               <div className="mt-auto flex flex-col gap-4">
                 <Button variant="outline" asChild>
