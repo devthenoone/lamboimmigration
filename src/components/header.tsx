@@ -12,6 +12,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Globe, ChevronDown, Mountain } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import { useState } from 'react';
 
 const navLinks = [
     { href: '/', label: 'Home' },
@@ -24,6 +25,7 @@ const navLinks = [
 
 export default function Header() {
   const pathname = usePathname();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -74,7 +76,7 @@ export default function Header() {
         </div>
 
         {/* Mobile Navigation */}
-        <Sheet>
+        <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
           <SheetTrigger asChild className="md:hidden">
             <Button variant="ghost" size="icon">
               <Menu className="h-6 w-6" />
@@ -88,6 +90,7 @@ export default function Header() {
                       <Link
                         key={link.href}
                         href={link.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
                         className={cn(
                           'text-lg font-medium transition-colors hover:text-foreground',
                           pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
@@ -98,11 +101,11 @@ export default function Header() {
                     ))}
                 </nav>
               <div className="mt-auto flex flex-col gap-4">
-                  <Button variant="outline" asChild>
-                      <Link href="/login">Sign In</Link>
+                  <Button asChild>
+                      <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>Sign In</Link>
                   </Button>
                   <Button asChild>
-                      <Link href="/signup">Sign Up</Link>
+                      <Link href="/signup" onClick={() => setIsMobileMenuOpen(false)}>Sign Up</Link>
                   </Button>
               </div>
             </div>
