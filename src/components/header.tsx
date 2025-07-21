@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -24,43 +23,38 @@ const navLinks = [
   { href: '/document-identifier', label: 'Document AI' },
 ];
 
-function NavLinks({ isMobile = false }: { isMobile?: boolean }) {
+function NavLinkItems({ isMobile = false }: { isMobile?: boolean }) {
   const pathname = usePathname();
-
-  const LinkComponent = ({
-    href,
-    children,
-  }: {
-    href: string;
-    children: ReactNode;
-  }) => (
-    <Link
-      href={href}
-      className={cn(
-        'font-medium transition-colors hover:text-foreground',
-        isMobile ? 'text-lg' : 'text-sm',
-        pathname === href ? 'text-foreground' : 'text-muted-foreground'
-      )}
-    >
-      {children}
-    </Link>
-  );
 
   return (
     <>
       {navLinks.map((link) => {
+        const linkComponent = (
+          <Link
+            href={link.href}
+            className={cn(
+              'font-medium transition-colors hover:text-foreground',
+              isMobile ? 'text-lg' : 'text-sm',
+              pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
+            )}
+          >
+            {link.label}
+          </Link>
+        );
+
         if (isMobile) {
           return (
             <SheetClose asChild key={`${link.href}-mobile`}>
-              <LinkComponent href={link.href}>{link.label}</LinkComponent>
+              {linkComponent}
             </SheetClose>
           );
         }
+        
         return (
-          <LinkComponent key={link.href} href={link.href}>
-            {link.label}
-          </LinkComponent>
-        );
+          <div key={link.href}>
+            {linkComponent}
+          </div>
+        )
       })}
     </>
   );
@@ -76,7 +70,7 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
-          <NavLinks />
+          <NavLinkItems />
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
@@ -112,24 +106,20 @@ export default function Header() {
           </SheetTrigger>
           <SheetContent side="right">
             <div className="flex flex-col gap-6 p-6">
-              <Link href="/" className="flex items-center gap-2 font-bold">
-                <Mountain className="h-6 w-6 text-primary" />
-                <span className="font-headline text-xl font-bold text-primary">GlobalRoam</span>
-              </Link>
-              <nav className="flex flex-col gap-4">
-                <NavLinks isMobile />
-              </nav>
+                <nav className="flex flex-col gap-4">
+                    <NavLinkItems isMobile={true} />
+                </nav>
               <div className="mt-auto flex flex-col gap-4">
-                <SheetClose asChild>
-                  <Button variant="outline" asChild>
-                    <Link href="/login">Sign In</Link>
-                  </Button>
-                </SheetClose>
-                <SheetClose asChild>
-                  <Button asChild>
-                    <Link href="/signup">Sign Up</Link>
-                  </Button>
-                </SheetClose>
+                  <SheetClose asChild>
+                    <Button variant="outline" asChild>
+                        <Link href="/login">Sign In</Link>
+                    </Button>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <Button asChild>
+                        <Link href="/signup">Sign Up</Link>
+                    </Button>
+                  </SheetClose>
               </div>
             </div>
           </SheetContent>
