@@ -14,6 +14,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Globe, ChevronDown, Mountain } from 'lucide-react';
 
 const navLinks = [
+  { href: '/', label: 'Home' },
   { href: '/explore', label: 'Explore' },
   { href: '/pathfinder', label: 'Pathfinder' },
   { href: '/lawyers', label: 'Lawyers' },
