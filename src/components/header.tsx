@@ -8,7 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Globe, ChevronDown, Mountain } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -85,8 +85,8 @@ export default function Header() {
             <div className="flex flex-col gap-6 p-6">
                 <nav className="flex flex-col gap-4">
                     {navLinks.map((link) => (
-                      <SheetClose asChild key={link.href}>
                         <Link
+                          key={link.href}
                           href={link.href}
                           className={cn(
                             'text-lg font-medium transition-colors hover:text-foreground',
@@ -95,20 +95,15 @@ export default function Header() {
                         >
                           {link.label}
                         </Link>
-                      </SheetClose>
                     ))}
                 </nav>
               <div className="mt-auto flex flex-col gap-4">
-                  <SheetClose asChild>
-                    <Button variant="outline" asChild>
-                        <Link href="/login">Sign In</Link>
-                    </Button>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <Button asChild>
-                        <Link href="/signup">Sign Up</Link>
-                    </Button>
-                  </SheetClose>
+                  <Button variant="outline" asChild>
+                      <Link href="/login">Sign In</Link>
+                  </Button>
+                  <Button asChild>
+                      <Link href="/signup">Sign Up</Link>
+                  </Button>
               </div>
             </div>
           </SheetContent>
