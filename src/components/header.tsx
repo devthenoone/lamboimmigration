@@ -12,15 +12,14 @@ import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/s
 import { Menu, Globe, ChevronDown, Mountain } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { ReactNode } from 'react';
 
 const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/explore', label: 'Explore' },
-  { href: '/pathfinder', label: 'Pathfinder' },
-  { href: '/lawyers', label: 'Lawyers' },
-  { href: '/resources', label: 'Resources' },
-  { href: '/document-identifier', label: 'Document AI' },
+    { href: '/', label: 'Home' },
+    { href: '/explore', label: 'Explore' },
+    { href: '/pathfinder', label: 'Pathfinder' },
+    { href: '/lawyers', label: 'Lawyers' },
+    { href: '/resources', label: 'Resources' },
+    { href: '/document-identifier', label: 'Document AI' },
 ];
 
 function NavLinkItems({ isMobile = false }: { isMobile?: boolean }) {
