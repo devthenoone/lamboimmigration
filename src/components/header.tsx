@@ -85,7 +85,7 @@ export default function Header() {
               <nav className="flex flex-col gap-4">
                 {navLinks.map((link) => (
                   <Link
-                    key={`mobile-${link.href}`}
+                    key={link.href}
                     href={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="text-lg font-medium text-foreground hover:text-primary"
