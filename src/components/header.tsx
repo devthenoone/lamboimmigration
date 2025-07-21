@@ -29,7 +29,7 @@ export default function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold">
           <Mountain className="h-6 w-6 text-primary" />
-          <span className="font-headline text-xl font-bold text-primary">GlobalRoam</span>
+          <span className="font-headline text-xl font-bold text-primary">Lambo Global Migration Services</span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
@@ -75,7 +75,7 @@ export default function Header() {
             <div className="flex flex-col gap-6 p-6">
               <Link href="/" className="flex items-center gap-2 font-bold" onClick={() => setIsMobileMenuOpen(false)}>
                 <Mountain className="h-6 w-6 text-primary" />
-                <span className="font-headline text-xl font-bold text-primary">GlobalRoam</span>
+                <span className="font-headline text-xl font-bold text-primary">Lambo Global Migration Services</span>
               </Link>
               <nav className="flex flex-col gap-4">
                 {navLinks.map((link) => (

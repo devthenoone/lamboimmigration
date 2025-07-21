@@ -5,7 +5,7 @@ import Header from '@/components/header';
 import Footer from '@/components/footer';
 
 export const metadata: Metadata = {
-  title: 'GlobalRoam',
+  title: 'Lambo Global Migration Services',
   description: 'Your gateway to global opportunities and immigration guidance.',
 };
 
