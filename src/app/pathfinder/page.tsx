@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import Link from 'next/link';
 import { useState } from 'react';
 
 export default function PathfinderPage() {
@@ -96,7 +97,7 @@ export default function PathfinderPage() {
                 <p className="text-muted-foreground">
                   Your profile shows a strong potential for Canada's Express Entry system. You may be eligible for the Federal Skilled Worker Program.
                 </p>
-                <Button variant="link" className="p-0">Learn more about Express Entry</Button>
+                <Button variant="link" className="p-0" asChild><Link href="/explore/canada">Learn more about Express Entry</Link></Button>
               </div>
               <hr className="my-6" />
               <div className="space-y-4">
@@ -104,7 +105,7 @@ export default function PathfinderPage() {
                 <p className="text-muted-foreground">
                   With your qualifications, you could be eligible for a German Blue Card, a residence permit for highly-skilled workers.
                 </p>
-                <Button variant="link" className="p-0">Learn more about the EU Blue Card</Button>
+                <Button variant="link" className="p-0" asChild><Link href="/explore/germany">Learn more about the EU Blue Card</Link></Button>
               </div>
             </CardContent>
             <CardFooter>
@@ -128,7 +129,7 @@ export default function PathfinderPage() {
       <div className="mx-auto max-w-2xl">
         <Card className="min-h-[450px]">
           {renderStep()}
-        </Card>
+        </card>
       </div>
     </div>
   );

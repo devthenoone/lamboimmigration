@@ -2,6 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FileText, CalendarClock, Bookmark } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function DashboardPage() {
   return (
@@ -28,7 +29,9 @@ export default function DashboardPage() {
               <FileText className="h-16 w-16 text-muted-foreground/50" />
               <h3 className="font-semibold text-xl">No applications yet</h3>
               <p className="text-muted-foreground">Start your journey with our Pathfinder tool to create your first application.</p>
-              <Button>Go to Pathfinder</Button>
+              <Button asChild>
+                <Link href="/pathfinder">Go to Pathfinder</Link>
+              </Button>
             </CardContent>
           </Card>
         </TabsContent>
