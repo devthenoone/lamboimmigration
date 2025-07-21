@@ -1,7 +1,6 @@
 
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import {
@@ -10,7 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { Menu, Globe, ChevronDown, Mountain } from 'lucide-react';
 
 const navLinks = [
@@ -23,8 +22,6 @@ const navLinks = [
 ];
 
 export default function Header() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
@@ -69,7 +66,7 @@ export default function Header() {
           </Button>
         </div>
 
-        <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+        <Sheet>
           <SheetTrigger asChild className="md:hidden">
             <Button variant="ghost" size="icon">
               <Menu className="h-6 w-6" />
@@ -78,29 +75,35 @@ export default function Header() {
           </SheetTrigger>
           <SheetContent side="right">
             <div className="flex flex-col gap-6 p-6">
-              <Link href="/" className="flex items-center gap-2 font-bold" onClick={() => setIsMobileMenuOpen(false)}>
-                <Mountain className="h-6 w-6 text-primary" />
-                <span className="font-headline text-xl font-bold text-primary">Lambo Global Migration Services</span>
-              </Link>
+              <SheetClose asChild>
+                <Link href="/" className="flex items-center gap-2 font-bold">
+                  <Mountain className="h-6 w-6 text-primary" />
+                  <span className="font-headline text-xl font-bold text-primary">Lambo Global Migration Services</span>
+                </Link>
+              </SheetClose>
               <nav className="flex flex-col gap-4">
                 {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-lg font-medium text-foreground hover:text-primary"
-                  >
-                    {link.label}
-                  </Link>
+                  <SheetClose asChild key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-lg font-medium text-foreground hover:text-primary"
+                    >
+                      {link.label}
+                    </Link>
+                  </SheetClose>
                 ))}
               </nav>
               <div className="mt-auto flex flex-col gap-4">
-                <Button variant="outline" asChild>
-                  <Link href="/login">Sign In</Link>
-                </Button>
-                <Button asChild>
-                  <Link href="/signup">Sign Up</Link>
-                </Button>
+                <SheetClose asChild>
+                  <Button variant="outline" asChild>
+                    <Link href="/login">Sign In</Link>
+                  </Button>
+                </SheetClose>
+                <SheetClose asChild>
+                  <Button asChild>
+                    <Link href="/signup">Sign Up</Link>
+                  </Button>
+                </SheetClose>
               </div>
             </div>
           </SheetContent>
