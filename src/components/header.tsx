@@ -11,6 +11,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { Menu, Globe, ChevronDown, Mountain } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { cn } from '@/lib/utils';
+import { ReactNode } from 'react';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -21,25 +24,59 @@ const navLinks = [
   { href: '/document-identifier', label: 'Document AI' },
 ];
 
+function NavLinks({ isMobile = false }: { isMobile?: boolean }) {
+  const pathname = usePathname();
+
+  const LinkComponent = ({
+    href,
+    children,
+  }: {
+    href: string;
+    children: ReactNode;
+  }) => (
+    <Link
+      href={href}
+      className={cn(
+        'font-medium transition-colors hover:text-foreground',
+        isMobile ? 'text-lg' : 'text-sm',
+        pathname === href ? 'text-foreground' : 'text-muted-foreground'
+      )}
+    >
+      {children}
+    </Link>
+  );
+
+  return (
+    <>
+      {navLinks.map((link) => {
+        if (isMobile) {
+          return (
+            <SheetClose asChild key={`${link.href}-mobile`}>
+              <LinkComponent href={link.href}>{link.label}</LinkComponent>
+            </SheetClose>
+          );
+        }
+        return (
+          <LinkComponent key={link.href} href={link.href}>
+            {link.label}
+          </LinkComponent>
+        );
+      })}
+    </>
+  );
+}
+
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold">
           <Mountain className="h-6 w-6 text-primary" />
-          <span className="font-headline text-xl font-bold text-primary">Lambo Global Migration Services</span>
+          <span className="font-headline text-xl font-bold text-primary">GlobalRoam</span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </Link>
-          ))}
+          <NavLinks />
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
@@ -75,23 +112,12 @@ export default function Header() {
           </SheetTrigger>
           <SheetContent side="right">
             <div className="flex flex-col gap-6 p-6">
-              <SheetClose asChild>
-                <Link href="/" className="flex items-center gap-2 font-bold">
-                  <Mountain className="h-6 w-6 text-primary" />
-                  <span className="font-headline text-xl font-bold text-primary">Lambo Global Migration Services</span>
-                </Link>
-              </SheetClose>
+              <Link href="/" className="flex items-center gap-2 font-bold">
+                <Mountain className="h-6 w-6 text-primary" />
+                <span className="font-headline text-xl font-bold text-primary">GlobalRoam</span>
+              </Link>
               <nav className="flex flex-col gap-4">
-                {navLinks.map((link) => (
-                  <SheetClose asChild key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-lg font-medium text-foreground hover:text-primary"
-                    >
-                      {link.label}
-                    </Link>
-                  </SheetClose>
-                ))}
+                <NavLinks isMobile />
               </nav>
               <div className="mt-auto flex flex-col gap-4">
                 <SheetClose asChild>
