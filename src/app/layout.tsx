@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
+import Chatbot from '@/components/chatbot';
 
 export const metadata: Metadata = {
   title: 'Lambo Global Migration Services',
@@ -30,6 +31,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
         </div>
+        <Chatbot />
         <Toaster />
       </body>
     </html>
