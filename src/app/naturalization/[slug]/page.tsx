@@ -1,10 +1,14 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, BookOpen, Video, FileDown, MessageSquare } from "lucide-react";
+import { CheckCircle, BookOpen, Video, FileDown, MessageSquare, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const citizenshipData = {
     "us-naturalization": {
       country: "United States",
+      officialSite: "https://www.uscis.gov/citizenship",
+      officialSiteName: "U.S. Citizenship and Immigration Services (USCIS)",
       requirements: [
         "Be a permanent resident (Green Card holder) for at least 5 years (or 3 years if married to a US citizen)",
         "Be physically present in the US for at least 30 months within the last 5 years",
@@ -23,6 +27,8 @@ const citizenshipData = {
     },
     "canada-naturalization": {
       country: "Canada",
+      officialSite: "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship.html",
+      officialSiteName: "Immigration, Refugees and Citizenship Canada (IRCC)",
       requirements: [
         "Be a permanent resident of Canada",
         "Have lived in Canada for at least 1,095 days in the last 5 years",
@@ -71,7 +77,7 @@ export default function NaturalizationCountryPage({ params }: { params: { slug: 
             </div>
 
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
-                <div className="lg:col-span-2">
+                <div className="lg:col-span-2 space-y-8">
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-3xl">Eligibility Requirements</CardTitle>
@@ -84,6 +90,20 @@ export default function NaturalizationCountryPage({ params }: { params: { slug: 
                                     <p>{req}</p>
                                 </div>
                             ))}
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                             <CardTitle className="font-headline text-3xl">Official Resources</CardTitle>
+                            <CardDescription>Always refer to the official government website for the most accurate and up-to-date information.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Button asChild>
+                                <a href={data.officialSite} target="_blank" rel="noopener noreferrer">
+                                    Visit {data.officialSiteName}
+                                    <ExternalLink className="ml-2 h-4 w-4" />
+                                </a>
+                            </Button>
                         </CardContent>
                     </Card>
                 </div>
