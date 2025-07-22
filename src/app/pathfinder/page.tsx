@@ -10,6 +10,38 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import Link from 'next/link';
 import { useState } from 'react';
 
+type FormData = {
+  goal: string;
+  nationality: string;
+  destination: string;
+  age: number | null;
+  education: string;
+};
+
+const recommendations: Record<string, Record<string, { title: string, description: string, link: string }>> = {
+    work: {
+        canada: { title: "Express Entry - Canada", description: "Your profile shows a strong potential for Canada's Express Entry system. You may be eligible for the Federal Skilled Worker Program.", link: "/explore/canada" },
+        germany: { title: "Blue Card - Germany", description: "With your qualifications, you could be eligible for a German Blue Card, a residence permit for highly-skilled workers.", link: "/explore/germany" },
+        australia: { title: "Skilled Independent Visa - Australia", description: "You may be eligible for Australia's Skilled Independent visa (subclass 189), which is for points-tested skilled workers.", link: "/explore/australia" },
+        usa: { title: "H-1B Visa - USA", description: "For specialty occupations, the H-1B visa is a common pathway for professionals seeking to work in the United States.", link: "/explore/united-states" },
+        default: { title: "General Skilled Worker Program", description: "Many countries have points-based systems for skilled workers. We recommend exploring the official immigration website for your chosen country.", link: "/explore" }
+    },
+    study: {
+        canada: { title: "Study Permit - Canada", description: "Canada is a top destination for international students, offering a direct path to post-graduation work permits.", link: "/explore/canada" },
+        uk: { title: "Student Visa - UK", description: "The UK offers world-renowned universities and a new Graduate Route for post-study work.", link: "/explore/united-kingdom" },
+        usa: { title: "F-1 Student Visa - USA", description: "The F-1 visa is for students enrolling in academic programs at universities or colleges in the United States.", link: "/explore/united-states" },
+        default: { title: "International Student Program", description: "Most countries have dedicated visa pathways for international students. Check the official government website for details.", link: "/explore" }
+    },
+     business: {
+        canada: { title: "Start-up Visa Program - Canada", description: "Canada's Start-up Visa Program targets immigrant entrepreneurs with the skills and potential to build businesses in Canada.", link: "/explore/canada" },
+        uae: { title: "Investor Visa - UAE", description: "The UAE offers long-term residence visas for investors and entrepreneurs, providing a gateway to its booming market.", link: "/explore/united-arab-emirates" },
+        default: { title: "Entrepreneur and Investor Visas", description: "Many countries offer special visas for entrepreneurs and investors. Explore your target country's options.", link: "/explore" }
+    },
+    leisure: {
+        default: { title: "Visitor & Tourist Visas", description: "For tourism or family visits, you'll typically need a visitor visa. These are usually for short stays and don't permit work. Please check the official government website of your destination country for specific requirements.", link: "/explore" }
+    }
+}
+
 function Step1({ onNext, onGoalChange, goal }: { onNext: () => void; onGoalChange: (value: string) => void; goal: string; }) {
   return (
     <>
@@ -44,7 +76,18 @@ function Step1({ onNext, onGoalChange, goal }: { onNext: () => void; onGoalChang
   );
 }
 
-function Step2({ onBack, onNext }: { onBack: () => void; onNext: () => void; }) {
+function Step2({ onBack, onNext, formData, setFormData }: { onBack: () => void; onNext: () => void; formData: FormData; setFormData: (data: FormData) => void; }) {
+  
+  const handleInputChange = (field: keyof FormData, value: string | number) => {
+    setFormData({ ...formData, [field]: value });
+  };
+  
+  const handleSelectChange = (field: keyof FormData, value: string) => {
+     setFormData({ ...formData, [field]: value });
+  }
+
+  const isFormValid = formData.destination && formData.nationality && formData.age && formData.education;
+
   return (
     <>
       <CardHeader>
@@ -52,17 +95,33 @@ function Step2({ onBack, onNext }: { onBack: () => void; onNext: () => void; }) 
         <CardDescription>Your personal details help us find the best options.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
+         <div className="space-y-2">
+            <Label htmlFor="destination">Desired Country of Destination</Label>
+            <Select onValueChange={(v) => handleSelectChange('destination', v)} value={formData.destination}>
+                <SelectTrigger id="destination">
+                    <SelectValue placeholder="Select a country" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="canada">Canada</SelectItem>
+                    <SelectItem value="germany">Germany</SelectItem>
+                    <SelectItem value="australia">Australia</SelectItem>
+                    <SelectItem value="usa">United States</SelectItem>
+                    <SelectItem value="uk">United Kingdom</SelectItem>
+                    <SelectItem value="uae">United Arab Emirates</SelectItem>
+                </SelectContent>
+            </Select>
+        </div>
         <div className="space-y-2">
           <Label htmlFor="nationality">Country of Citizenship</Label>
-          <Input id="nationality" placeholder="e.g., India" />
+          <Input id="nationality" placeholder="e.g., India" value={formData.nationality} onChange={(e) => handleInputChange('nationality', e.target.value)} />
         </div>
         <div className="space-y-2">
           <Label htmlFor="age">Age</Label>
-          <Input id="age" type="number" placeholder="e.g., 28" />
+          <Input id="age" type="number" placeholder="e.g., 28" value={formData.age || ''} onChange={(e) => handleInputChange('age', e.target.value ? parseInt(e.target.value, 10) : null)} />
         </div>
         <div className="space-y-2">
           <Label htmlFor="education">Highest Level of Education</Label>
-          <Select>
+          <Select onValueChange={(v) => handleSelectChange('education', v)} value={formData.education}>
             <SelectTrigger id="education">
               <SelectValue placeholder="Select your education level" />
             </SelectTrigger>
@@ -77,13 +136,27 @@ function Step2({ onBack, onNext }: { onBack: () => void; onNext: () => void; }) 
       </CardContent>
       <CardFooter className="flex justify-between">
         <Button variant="outline" onClick={onBack}>Back</Button>
-        <Button onClick={onNext}>Find My Path</Button>
+        <Button onClick={onNext} disabled={!isFormValid}>Find My Path</Button>
       </CardFooter>
     </>
   );
 }
 
-function Step3({ onStartOver }: { onStartOver: () => void; }) {
+function Step3({ onStartOver, formData }: { onStartOver: () => void; formData: FormData }) {
+  
+  const getRecommendation = () => {
+    const goalPaths = recommendations[formData.goal];
+    if (!goalPaths) return recommendations.leisure.default; // Default fallback
+
+    if (formData.goal === 'leisure') {
+        return goalPaths.default;
+    }
+
+    return goalPaths[formData.destination] || goalPaths.default;
+  }
+
+  const recommendation = getRecommendation();
+
   return (
     <>
       <CardHeader>
@@ -91,21 +164,23 @@ function Step3({ onStartOver }: { onStartOver: () => void; }) {
         <CardDescription>Based on your profile, here are some potential pathways.</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="space-y-4">
-          <h3 className="font-bold text-lg text-primary">Pathway: Express Entry - Canada</h3>
-          <p className="text-muted-foreground">
-            Your profile shows a strong potential for Canada's Express Entry system. You may be eligible for the Federal Skilled Worker Program.
-          </p>
-          <Button variant="link" className="p-0" asChild><Link href="/explore/canada">Learn more about Express Entry</Link></Button>
-        </div>
-        <hr className="my-6" />
-        <div className="space-y-4">
-          <h3 className="font-bold text-lg text-primary">Pathway: Blue Card - Germany</h3>
-          <p className="text-muted-foreground">
-            With your qualifications, you could be eligible for a German Blue Card, a residence permit for highly-skilled workers.
-          </p>
-          <Button variant="link" className="p-0" asChild><Link href="/explore/germany">Learn more about the EU Blue Card</Link></Button>
-        </div>
+        {recommendation ? (
+            <div className="space-y-4">
+              <h3 className="font-bold text-lg text-primary">Pathway: {recommendation.title}</h3>
+              <p className="text-muted-foreground">
+                {recommendation.description}
+              </p>
+              <Button variant="link" className="p-0" asChild><Link href={recommendation.link}>Learn more</Link></Button>
+            </div>
+        ) : (
+             <div className="space-y-4">
+                <h3 className="font-bold text-lg text-primary">No specific pathway found</h3>
+                <p className="text-muted-foreground">
+                    We couldn't find a specific pathway based on your selections. We recommend exploring our country guides for more information.
+                </p>
+                <Button variant="link" className="p-0" asChild><Link href="/explore">Explore Countries</Link></Button>
+             </div>
+        )}
       </CardContent>
       <CardFooter>
         <Button variant="outline" onClick={onStartOver}>Start Over</Button>
@@ -116,16 +191,33 @@ function Step3({ onStartOver }: { onStartOver: () => void; }) {
 
 function PathfinderSteps() {
   const [step, setStep] = useState(1);
-  const [goal, setGoal] = useState('');
+  const [formData, setFormData] = useState<FormData>({
+    goal: '',
+    nationality: '',
+    destination: '',
+    age: null,
+    education: ''
+  });
+
+  const handleStartOver = () => {
+    setFormData({
+        goal: '',
+        nationality: '',
+        destination: '',
+        age: null,
+        education: ''
+    });
+    setStep(1);
+  }
 
   const renderStep = () => {
     switch (step) {
       case 1:
-        return <Step1 onNext={() => setStep(2)} onGoalChange={setGoal} goal={goal} />;
+        return <Step1 onNext={() => setStep(2)} onGoalChange={(goal) => setFormData({...formData, goal})} goal={formData.goal} />;
       case 2:
-        return <Step2 onBack={() => setStep(1)} onNext={() => setStep(3)} />;
+        return <Step2 onBack={() => setStep(1)} onNext={() => setStep(3)} formData={formData} setFormData={setFormData} />;
       case 3:
-        return <Step3 onStartOver={() => setStep(1)} />;
+        return <Step3 onStartOver={handleStartOver} formData={formData} />;
       default:
         return null;
     }
