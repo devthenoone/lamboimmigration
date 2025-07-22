@@ -38,7 +38,7 @@ export default function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold">
           <Mountain className="h-6 w-6 text-primary" />
-          <span className="font-headline text-xl font-bold text-primary">Lambo Global</span>
+          <span className="font-headline text-xl font-bold text-primary">GlobalRoam</span>
         </Link>
 
         {/* Desktop Navigation */}

@@ -25,7 +25,7 @@ export async function chat(input: ChatbotInput): Promise<ChatbotOutput> {
 }
 
 const websiteStructure = `
-- **Home Page ('/')**: This is the main landing page. It gives an overview of Lambo Global Migration Services and has sections like "Explore Your Opportunities" and "How It Works". It links to all major parts of the site.
+- **Home Page ('/')**: This is the main landing page. It gives an overview of GlobalRoam and has sections like "Explore Your Opportunities" and "How It Works". It links to all major parts of the site.
 - **Explore ('/explore')**: This page lets users browse different countries they might want to immigrate to. It shows a grid of countries with brief descriptions.
 - **Explore a Specific Country ('/explore/[country-name]')**: When a user clicks on a country from the Explore page, they go here. This page gives more details about visa options for that specific country.
 - **Path to Citizenship ('/naturalization')**: This is a hub for detailed guides on how to become a citizen in different countries. It currently features guides for the US and Canada.
@@ -44,7 +44,7 @@ const prompt = ai.definePrompt({
   name: 'chatbotPrompt',
   input: {schema: ChatbotInputSchema},
   output: {schema: ChatbotOutputSchema},
-  prompt: `You are a friendly and helpful chatbot for the Lambo Global Migration Services website. Your job is to guide users to the correct page based on their questions.
+  prompt: `You are a friendly and helpful chatbot for the GlobalRoam website. Your job is to guide users to the correct page based on their questions.
 
 Keep your answers concise and clear. Refer to the website structure below to give accurate information. Do not make up pages that don't exist.
 

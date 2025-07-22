@@ -26,7 +26,7 @@ export default function Chatbot() {
       setMessages([
         {
           sender: 'bot',
-          text: "Hello! I'm the Lambo Global AI assistant. How can I help you find what you're looking for today?",
+          text: "Hello! I'm the GlobalRoam AI assistant. Let’s explore the best path for your goals. How can I help you today?",
         },
       ]);
     }
@@ -102,7 +102,7 @@ export default function Chatbot() {
                     <div
                         className={`max-w-[80%] rounded-lg px-3 py-2 text-sm ${
                         message.sender === 'user'
-                            ? 'bg-primary text-primary-foreground'
+                            ? 'bg-secondary text-secondary-foreground'
                             : 'bg-muted'
                         }`}
                     >

@@ -1,30 +1,30 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Briefcase, GraduationCap, Building, Plane, FileCheck2, ArrowRight } from 'lucide-react';
+import { ArrowRight, FileCheck2 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
 const opportunityCards = [
   {
-    icon: <Briefcase className="h-10 w-10 text-primary" />,
+    icon: '🛠️',
     title: 'Work Abroad',
     description: 'Discover career opportunities and work visa pathways in top global economies.',
     link: '/explore?category=work',
   },
   {
-    icon: <GraduationCap className="h-10 w-10 text-primary" />,
+    icon: '🎓',
     title: 'Study Overseas',
     description: 'Find the best universities and student visa programs to advance your education.',
     link: '/explore?category=study',
   },
   {
-    icon: <Building className="h-10 w-10 text-primary" />,
+    icon: '🏢',
     title: 'Start a Business',
     description: 'Explore entrepreneur visas and startup ecosystems in innovation-friendly countries.',
     link: '/explore?category=business',
   },
   {
-    icon: <Plane className="h-10 w-10 text-primary" />,
+    icon: '✈️',
     title: 'Travel & Leisure',
     description: 'Plan your next adventure with our comprehensive tourist visa and travel guides.',
     link: '/explore?category=leisure',
@@ -62,13 +62,13 @@ export default function LandingPage() {
               Your Global Migration Journey Starts Here
             </h1>
             <p className="text-lg text-muted-foreground md:text-xl">
-              Lambo Global Migration Services is your trusted partner in navigating the complexities of immigration. Explore opportunities, get clear guidance, and connect with experts to achieve your dreams.
+              GlobalRoam is your trusted partner in navigating the complexities of immigration. Explore opportunities, get clear guidance, and connect with experts to achieve your dreams.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center md:justify-start">
-              <Button asChild size="lg" className="font-bold">
+              <Button asChild size="lg" className="font-bold uppercase">
                 <Link href="/pathfinder">Start Your Journey</Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="font-bold">
+              <Button asChild size="lg" variant="outline" className="font-bold uppercase">
                 <Link href="/explore">Explore Countries</Link>
               </Button>
             </div>
@@ -98,7 +98,7 @@ export default function LandingPage() {
               <Link href={card.link} key={card.title} className="block">
                 <Card className="h-full transform-gpu transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
                   <CardHeader className="items-center">
-                    {card.icon}
+                    <div className="text-5xl">{card.icon}</div>
                     <CardTitle className="font-headline text-2xl">{card.title}</CardTitle>
                   </CardHeader>
                   <CardContent className="text-center">
@@ -146,7 +146,7 @@ export default function LandingPage() {
                 </p>
               </div>
               <div className="flex h-full items-center justify-center">
-                <Button asChild size="lg" variant="secondary" className="font-bold text-primary">
+                <Button asChild size="lg" variant="secondary" className="font-bold uppercase">
                   <Link href="/document-identifier">
                     Identify My Document
                     <ArrowRight className="ml-2 h-5 w-5" />

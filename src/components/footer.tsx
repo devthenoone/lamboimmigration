@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="col-span-2 space-y-4 pr-8 md:col-span-1">
           <Link href="/" className="flex items-center gap-2 font-bold">
             <Mountain className="h-6 w-6 text-primary" />
-            <span className="font-headline text-xl font-bold text-primary">Lambo Global</span>
+            <span className="font-headline text-xl font-bold text-primary">GlobalRoam</span>
           </Link>
           <p className="text-sm text-muted-foreground">
             Your trusted partner in navigating the complexities of global migration.
@@ -42,7 +42,7 @@ export default function Footer() {
       <div className="border-t">
         <div className="container mx-auto flex flex-col items-center justify-between px-4 py-4 sm:flex-row">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Lambo Global Migration Services. All rights reserved.
+            © {new Date().getFullYear()} GlobalRoam Migration Services. All rights reserved.
           </p>
           <div className="flex gap-4">
             {/* Add social links here if needed */}
