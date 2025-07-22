@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next-intl/link';
@@ -30,6 +31,7 @@ export default function Header() {
   ];
 
   const servicesLinks = [
+    { href: '/services', label: t('services.all') },
     { href: '/pathfinder', label: t('services.pathfinder') },
     { href: '/case-analyzer', label: t('services.analyzer') },
     { href: '/resume-builder', label: t('services.resumeBuilder') },
@@ -63,7 +65,7 @@ export default function Header() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className={cn(
-                'gap-1 text-sm font-medium text-muted-foreground',
+                'gap-1 text-sm font-medium',
                 pathname.startsWith('/pathfinder') || pathname.startsWith('/case-analyzer') || pathname.startsWith('/resume-builder') || pathname.startsWith('/document-identifier') || pathname.startsWith('/translator') || pathname.startsWith('/lawyer-locator') || pathname.startsWith('/services') ? 'text-foreground' : 'text-muted-foreground'
               )}>
                 <span>{t('services.title')}</span>
@@ -71,9 +73,6 @@ export default function Header() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
-              <DropdownMenuItem asChild>
-                <Link href="/services">{t('services.all')}</Link>
-              </DropdownMenuItem>
               {servicesLinks.map((link) => (
                 <DropdownMenuItem key={link.href} asChild>
                   <Link href={link.href}>{link.label}</Link>
@@ -118,7 +117,6 @@ export default function Header() {
                   </Link>
                 ))}
                 <p className='text-lg font-medium text-muted-foreground pt-4'>{t('services.title')}</p>
-                <Link href="/services" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-muted-foreground transition-colors hover:text-foreground">{t('services.all')}</Link>
                 {servicesLinks.map((link) => (
                   <Link
                     key={link.href}
