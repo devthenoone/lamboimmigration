@@ -26,6 +26,7 @@ export default function Footer() {
         <div>
           <h4 className="mb-4 font-headline font-semibold">Support</h4>
           <ul className="space-y-2">
+            <li><Link href="/about" className="text-sm text-muted-foreground hover:text-primary">About Us</Link></li>
             <li><Link href="/faq" className="text-sm text-muted-foreground hover:text-primary">FAQ</Link></li>
             <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-primary">Contact Us</Link></li>
             <li><Link href="/dashboard" className="text-sm text-muted-foreground hover:text-primary">Client Hub</Link></li>

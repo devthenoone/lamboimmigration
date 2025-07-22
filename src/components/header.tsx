@@ -13,12 +13,14 @@ import { Menu, ChevronDown, Mountain } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
+import LanguageSwitcher from './language-switcher';
 
 const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/explore', label: 'Explore' },
     { href: '/naturalization', label: 'Path to Citizenship'},
     { href: '/resources', label: 'Resources' },
+    { href: '/about', label: 'About Us'},
 ];
 
 const toolsLinks = [
@@ -73,6 +75,7 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
+          <LanguageSwitcher />
           <Button variant="ghost" asChild>
             <Link href="/login">Sign In</Link>
           </Button>
@@ -121,6 +124,7 @@ export default function Header() {
                     ))}
                 </nav>
               <div className="mt-auto flex flex-col gap-4">
+                  <LanguageSwitcher />
                   <Button asChild>
                       <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>Sign In</Link>
                   </Button>
