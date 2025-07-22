@@ -26,11 +26,11 @@ export default function Chatbot() {
       setMessages([
         {
           sender: 'bot',
-          text: "Hello! I'm the GlobalRoam AI assistant. Let’s explore the best path for your goals. How can I help you today?",
+          text: "Hello! I'm the Lambo Global AI assistant. Let’s explore the best path for your goals. How can I help you today?",
         },
       ]);
     }
-  }, [isOpen]);
+  }, [isOpen, messages.length]);
 
   useEffect(() => {
     if (scrollAreaRef.current) {

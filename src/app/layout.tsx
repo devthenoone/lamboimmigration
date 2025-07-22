@@ -6,7 +6,7 @@ import Footer from '@/components/footer';
 import Chatbot from '@/components/chatbot';
 
 export const metadata: Metadata = {
-  title: 'GlobalRoam - Your Immigration Partner',
+  title: 'Lambo Global - Your Immigration Partner',
   description: 'Your gateway to global opportunities and immigration guidance.',
 };
 
