@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, Briefcase, GraduationCap, Building, ExternalLink, Globe } from 'lucide-react';
+import { CheckCircle, Briefcase, GraduationCap, Building, ExternalLink, Globe, BookOpen } from 'lucide-react';
 import Link from 'next/link';
 
 // Helper to format country name from URL slug
@@ -114,6 +114,12 @@ const employmentAgencies: Record<string, {name: string, url: string}[]> = {
     ]
 }
 
+const languageResources = [
+    { name: 'Duolingo', url: 'https://www.duolingo.com', description: 'Fun, bite-sized lessons to learn over 40 languages.' },
+    { name: 'Memrise', url: 'https://www.memrise.com', description: 'Learn with real-life language content and flashcards.' },
+    { name: 'Loecsen', url: 'https://www.loecsen.com/', description: 'Basic vocabulary and expressions for travelers.' },
+];
+
 
 export default function CountryPage({ params }: { params: { country: string } }) {
   const countryName = formatCountryName(params.country);
@@ -187,6 +193,29 @@ export default function CountryPage({ params }: { params: { country: string } })
                 </CardContent>
             </Card>
            )}
+
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline text-3xl flex items-center gap-2"><BookOpen/> Free Language Learning</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    {languageResources.map((resource) => (
+                        <a 
+                            href={resource.url} 
+                            key={resource.name}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-start justify-between p-4 rounded-lg border hover:bg-muted/50 transition-colors gap-4"
+                        >
+                            <div className="flex flex-col">
+                                <p className="font-medium">{resource.name}</p>
+                                <p className="text-sm text-muted-foreground">{resource.description}</p>
+                            </div>
+                            <ExternalLink className="h-5 w-5 text-muted-foreground flex-shrink-0"/>
+                        </a>
+                    ))}
+                </CardContent>
+            </Card>
 
            {resources.length > 0 && (
             <Card>
