@@ -8,7 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { Menu, Globe, ChevronDown, Mountain } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -17,11 +17,14 @@ import { useState } from 'react';
 const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/explore', label: 'Explore' },
-    { href: '/pathfinder', label: 'Pathfinder' },
     { href: '/lawyers', label: 'Lawyers' },
     { href: '/resources', label: 'Resources' },
-    { href: '/document-identifier', label: 'Document AI' },
 ];
+
+const toolsLinks = [
+    { href: '/pathfinder', label: 'Pathfinder' },
+    { href: '/document-identifier', label: 'Document AI' },
+]
 
 export default function Header() {
   const pathname = usePathname();
@@ -32,7 +35,7 @@ export default function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold">
           <Mountain className="h-6 w-6 text-primary" />
-          <span className="font-headline text-xl font-bold text-primary">GlobalRoam</span>
+          <span className="font-headline text-xl font-bold text-primary">Lambo Global</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -49,6 +52,21 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="gap-1 text-sm font-medium text-muted-foreground">
+                        <span>Tools</span>
+                        <ChevronDown className="h-4 w-4" />
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                    {toolsLinks.map((link) => (
+                        <DropdownMenuItem key={link.href} asChild>
+                            <Link href={link.href}>{link.label}</Link>
+                        </DropdownMenuItem>
+                    ))}
+                </DropdownMenuContent>
+            </DropdownMenu>
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
@@ -93,6 +111,20 @@ export default function Header() {
                         onClick={() => setIsMobileMenuOpen(false)}
                         className={cn(
                           'text-lg font-medium transition-colors hover:text-foreground',
+                          pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
+                        )}
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                    <p className='text-lg font-medium text-muted-foreground'>Tools</p>
+                    {toolsLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={cn(
+                          'text-lg font-medium transition-colors hover:text-foreground pl-4',
                           pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
                         )}
                       >
