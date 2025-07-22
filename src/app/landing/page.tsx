@@ -92,15 +92,17 @@ export default function LandingPage() {
           </div>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
             {opportunityCards.map((card) => (
-              <Card key={card.title} className="transform-gpu transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
-                <CardHeader className="items-center">
-                  {card.icon}
-                  <CardTitle className="font-headline text-2xl">{card.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="text-center">
-                  <p className="text-muted-foreground">{card.description}</p>
-                </CardContent>
-              </Card>
+              <Link href={card.link} key={card.title} className="block">
+                <Card className="h-full transform-gpu transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                  <CardHeader className="items-center">
+                    {card.icon}
+                    <CardTitle className="font-headline text-2xl">{card.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground">{card.description}</p>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>
