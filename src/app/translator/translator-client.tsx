@@ -38,7 +38,7 @@ export default function TranslatorClient() {
     setIsLoading(true);
     setResult(null);
     try {
-      const translationResult = await translateText({ text: data.text, targetLanguage: data.targetLanguage });
+      const translationResult = await translateText({ text: data.text, sourceLanguage: data.sourceLanguage, targetLanguage: data.targetLanguage });
       setResult(translationResult);
     } catch (error) {
       console.error('Translation failed', error);

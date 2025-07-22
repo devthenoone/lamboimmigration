@@ -12,6 +12,7 @@ import {z} from 'genkit';
 
 const TranslateTextInputSchema = z.object({
   text: z.string().describe('The text to be translated.'),
+  sourceLanguage: z.string().describe('The language to translate the text from (e.g., "English", "Spanish").'),
   targetLanguage: z.string().describe('The language to translate the text into (e.g., "Spanish", "French", "Japanese").'),
 });
 export type TranslateTextInput = z.infer<typeof TranslateTextInputSchema>;
@@ -29,7 +30,7 @@ const prompt = ai.definePrompt({
   name: 'translatorPrompt',
   input: {schema: TranslateTextInputSchema},
   output: {schema: TranslateTextOutputSchema},
-  prompt: `You are a professional translator. Translate the following text into {{targetLanguage}}.
+  prompt: `You are a professional translator. Translate the following text from {{sourceLanguage}} into {{targetLanguage}}.
 
 Text to translate:
 "{{text}}"
