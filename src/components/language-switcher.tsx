@@ -8,15 +8,16 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Globe } from 'lucide-react';
+import { useLocale } from 'next-intl';
+import { usePathname, useRouter } from 'next-intl/client';
 
-// This is a placeholder component. In a real application, you would
-// use a library like 'next-intl' to manage translations and routing.
 export default function LanguageSwitcher() {
-  const handleLanguageChange = (locale: string) => {
-    // In a real app, you would change the locale and redirect.
-    // For example: router.push(pathname, { locale: locale });
-    console.log(`Language changed to: ${locale}`);
-    alert(`Language switching is not implemented yet. You selected: ${locale.toUpperCase()}`);
+  const router = useRouter();
+  const pathname = usePathname();
+  const locale = useLocale();
+
+  const handleLanguageChange = (nextLocale: string) => {
+    router.replace(pathname, { locale: nextLocale });
   };
 
   return (
@@ -28,13 +29,22 @@ export default function LanguageSwitcher() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => handleLanguageChange('en')}>
+        <DropdownMenuItem
+          disabled={locale === 'en'}
+          onClick={() => handleLanguageChange('en')}
+        >
           English
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => handleLanguageChange('fr')}>
+        <DropdownMenuItem
+          disabled={locale === 'fr'}
+          onClick={() => handleLanguageChange('fr')}
+        >
           Français
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => handleLanguageChange('es')}>
+        <DropdownMenuItem
+          disabled={locale === 'es'}
+          onClick={() => handleLanguageChange('es')}
+        >
           Español
         </DropdownMenuItem>
       </DropdownMenuContent>

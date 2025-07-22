@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import { Mountain, Twitter, Linkedin, Facebook } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 export default function Footer() {
+  const t = useTranslations('Footer');
+
   return (
     <footer className="w-full border-t bg-white">
       <div className="container mx-auto grid grid-cols-2 gap-8 px-4 py-12 md:grid-cols-5">
@@ -11,47 +14,47 @@ export default function Footer() {
             <span className="font-headline text-xl font-bold text-primary">Lambo Global</span>
           </Link>
           <p className="text-sm text-muted-foreground">
-            Your trusted partner in navigating the complexities of global migration.
+            {t('tagline')}
           </p>
         </div>
         <div>
-          <h4 className="mb-4 font-headline font-semibold">Destinations</h4>
+          <h4 className="mb-4 font-headline font-semibold">{t('destinations.title')}</h4>
           <ul className="space-y-2">
-            <li><Link href="/explore" className="text-sm text-muted-foreground hover:text-primary">All Destinations</Link></li>
+            <li><Link href="/explore" className="text-sm text-muted-foreground hover:text-primary">{t('destinations.all')}</Link></li>
             <li><Link href="/explore/canada" className="text-sm text-muted-foreground hover:text-primary">Canada</Link></li>
             <li><Link href="/explore/germany" className="text-sm text-muted-foreground hover:text-primary">Germany</Link></li>
             <li><Link href="/explore/australia" className="text-sm text-muted-foreground hover:text-primary">Australia</Link></li>
           </ul>
         </div>
         <div>
-          <h4 className="mb-4 font-headline font-semibold">Services</h4>
+          <h4 className="mb-4 font-headline font-semibold">{t('services.title')}</h4>
           <ul className="space-y-2">
-            <li><Link href="/services" className="text-sm text-muted-foreground hover:text-primary">All Services</Link></li>
-            <li><Link href="/pathfinder" className="text-sm text-muted-foreground hover:text-primary">Visa Pathfinder</Link></li>
-            <li><Link href="/case-analyzer" className="text-sm text-muted-foreground hover:text-primary">Case Analyzer</Link></li>
-            <li><Link href="/lawyer-locator" className="text-sm text-muted-foreground hover:text-primary">Lawyer Locator</Link></li>
+            <li><Link href="/services" className="text-sm text-muted-foreground hover:text-primary">{t('services.all')}</Link></li>
+            <li><Link href="/pathfinder" className="text-sm text-muted-foreground hover:text-primary">{t('services.pathfinder')}</Link></li>
+            <li><Link href="/case-analyzer" className="text-sm text-muted-foreground hover:text-primary">{t('services.analyzer')}</Link></li>
+            <li><Link href="/lawyer-locator" className="text-sm text-muted-foreground hover:text-primary">{t('services.locator')}</Link></li>
           </ul>
         </div>
         <div>
-          <h4 className="mb-4 font-headline font-semibold">Company</h4>
+          <h4 className="mb-4 font-headline font-semibold">{t('company.title')}</h4>
           <ul className="space-y-2">
-            <li><Link href="/about" className="text-sm text-muted-foreground hover:text-primary">About Us</Link></li>
-            <li><Link href="/resources" className="text-sm text-muted-foreground hover:text-primary">Resources</Link></li>
-             <li><Link href="/dashboard" className="text-sm text-muted-foreground hover:text-primary">Client Hub</Link></li>
+            <li><Link href="/about" className="text-sm text-muted-foreground hover:text-primary">{t('company.about')}</Link></li>
+            <li><Link href="/resources" className="text-sm text-muted-foreground hover:text-primary">{t('company.resources')}</Link></li>
+             <li><Link href="/dashboard" className="text-sm text-muted-foreground hover:text-primary">{t('company.clientHub')}</Link></li>
           </ul>
         </div>
          <div>
-          <h4 className="mb-4 font-headline font-semibold">Legal</h4>
+          <h4 className="mb-4 font-headline font-semibold">{t('legal.title')}</h4>
           <ul className="space-y-2">
-            <li><Link href="/privacy" className="text-sm text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
-            <li><Link href="/terms" className="text-sm text-muted-foreground hover:text-primary">Terms of Service</Link></li>
+            <li><Link href="/privacy" className="text-sm text-muted-foreground hover:text-primary">{t('legal.privacy')}</Link></li>
+            <li><Link href="/terms" className="text-sm text-muted-foreground hover:text-primary">{t('legal.terms')}</Link></li>
           </ul>
         </div>
       </div>
       <div className="border-t">
         <div className="container mx-auto flex flex-col items-center justify-between px-4 py-4 sm:flex-row">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Lambo Global Migration Services. All rights reserved.
+            © {new Date().getFullYear()} Lambo Global Migration Services. {t('copyright')}
           </p>
           <div className="flex gap-4 mt-4 sm:mt-0">
             <Link href="#" className="text-muted-foreground hover:text-primary" aria-label="Twitter">
