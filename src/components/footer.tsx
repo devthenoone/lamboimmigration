@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Mountain } from 'lucide-react';
+import { Mountain, Twitter, Linkedin, Facebook } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -45,8 +45,16 @@ export default function Footer() {
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} Lambo Global Migration Services. All rights reserved.
           </p>
-          <div className="flex gap-4">
-            {/* Add social links here if needed */}
+          <div className="flex gap-4 mt-4 sm:mt-0">
+            <Link href="#" className="text-muted-foreground hover:text-primary" aria-label="Twitter">
+              <Twitter className="h-5 w-5" />
+            </Link>
+             <Link href="#" className="text-muted-foreground hover:text-primary" aria-label="LinkedIn">
+              <Linkedin className="h-5 w-5" />
+            </Link>
+             <Link href="#" className="text-muted-foreground hover:text-primary" aria-label="Facebook">
+              <Facebook className="h-5 w-5" />
+            </Link>
           </div>
         </div>
       </div>
