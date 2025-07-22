@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Globe } from 'lucide-react';
 import { useLocale } from 'next-intl';
-import { usePathname, useRouter } from 'next-intl/link';
+import { usePathname, useRouter } from 'next-intl/client';
 
 export default function LanguageSwitcher() {
   const router = useRouter();

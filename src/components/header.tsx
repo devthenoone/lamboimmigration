@@ -1,7 +1,6 @@
 
 'use client';
 
-import Link, { usePathname } from 'next-intl/link';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -11,6 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, ChevronDown, Mountain } from 'lucide-react';
+import { Link, usePathname } from 'next-intl/client';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import LanguageSwitcher from './language-switcher';
