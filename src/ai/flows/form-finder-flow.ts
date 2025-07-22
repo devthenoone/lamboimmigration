@@ -13,7 +13,7 @@ import {z} from 'genkit';
 const FormSchema = z.object({
   name: z.string().describe('The official name of the form.'),
   category: z.string().describe('The country and visa category the form belongs to.'),
-  link: z.string().url().describe('The direct URL to the official form page.'),
+  link: z.string().describe('The direct URL to the official form page.'),
   description: z.string().describe("A brief description of the form's purpose."),
   reason: z.string().describe('The reason why this form is being recommended for the user query.'),
 });
