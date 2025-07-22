@@ -36,16 +36,19 @@ const howItWorksSteps = [
     step: 1,
     title: 'Explore Destinations',
     description: 'Use our interactive guides to find countries that match your goals.',
+    link: '/explore',
   },
   {
     step: 2,
     title: 'Get Personalized Guidance',
     description: 'Our Pathfinder tool creates a custom checklist for your visa application.',
+    link: '/pathfinder',
   },
   {
     step: 3,
     title: 'Connect with Experts',
     description: 'Find and book consultations with verified immigration lawyers.',
+    link: '/lawyer-locator',
   },
 ];
 
@@ -119,13 +122,13 @@ export default function LandingPage() {
           <div className="relative grid grid-cols-1 gap-12 md:grid-cols-3">
              <div className="absolute top-1/2 left-0 hidden h-0.5 w-full -translate-y-1/2 bg-border md:block"></div>
             {howItWorksSteps.map((step) => (
-              <div key={step.step} className="relative z-10 flex flex-col items-center text-center">
-                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary bg-background font-bold text-primary">
+              <Link href={step.link} key={step.step} className="relative z-10 flex flex-col items-center text-center group">
+                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary bg-background font-bold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                   {step.step}
                 </div>
                 <h3 className="font-headline text-xl font-bold">{step.title}</h3>
                 <p className="mt-2 text-muted-foreground">{step.description}</p>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
