@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, Briefcase, GraduationCap, Building } from 'lucide-react';
+import { CheckCircle, Briefcase, GraduationCap, Building, ExternalLink, Globe } from 'lucide-react';
 import Link from 'next/link';
 
 // Helper to format country name from URL slug
@@ -13,8 +13,53 @@ function formatCountryName(slug: string) {
     .join(' ');
 }
 
+const countryResources: Record<string, {name: string, url: string}[]> = {
+    'canada': [
+        { name: 'Immigration and Citizenship (IRCC)', url: 'https://www.canada.ca/en/immigration-refugees-citizenship.html' },
+        { name: 'Find a Visa Application Centre', url: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/contact-ircc/offices/visa-application-centres.html'}
+    ],
+    'germany': [
+        { name: 'Make it in Germany (Official Portal)', url: 'https://www.make-it-in-germany.com/en/'},
+        { name: 'Federal Foreign Office - Visa Information', url: 'https://www.auswaertiges-amt.de/en/visa-service'},
+    ],
+    'australia': [
+        { name: 'Department of Home Affairs', url: 'https://immi.homeaffairs.gov.au/'},
+    ],
+    'united-states': [
+        { name: 'U.S. Citizenship and Immigration Services (USCIS)', url: 'https://www.uscis.gov/' },
+        { name: 'U.S. Department of State - Visa Services', url: 'https://travel.state.gov/content/travel/en/us-visas.html' }
+    ],
+    'new-zealand': [
+        { name: 'Immigration New Zealand', url: 'https://www.immigration.govt.nz/' }
+    ],
+    'japan': [
+        { name: 'Ministry of Foreign Affairs of Japan - Visas', url: 'https://www.mofa.go.jp/j_info/visit/visa/index.html' },
+        { name: 'Immigration Services Agency of Japan', url: 'https://www.isa.go.jp/en/'}
+    ],
+    'netherlands': [
+        { name: 'Immigration and Naturalisation Service (IND)', url: 'https://ind.nl/en' },
+    ],
+    'united-arab-emirates': [
+        { name: 'Federal Authority for Identity and Citizenship', url: 'https://icp.gov.ae/en/' },
+        { name: 'Official Portal of the UAE Government', url: 'https://u.ae/en/information-and-services/visa-and-emirates-id' }
+    ],
+    'china': [
+        { name: 'National Immigration Administration', url: 'https://en.nia.gov.cn/' },
+        { name: 'Chinese Visa Application Service Center', url: 'https://www.visaforchina.cn/' }
+    ],
+    'india': [
+        { name: 'Bureau of Immigration', url: 'https://boi.gov.in/' },
+        { name: 'e-Visa Application', url: 'https://indianvisaonline.gov.in/' }
+    ],
+     'united-kingdom': [
+        { name: 'Visas and Immigration (GOV.UK)', url: 'https://www.gov.uk/browse/visas-immigration' }
+    ]
+}
+
+
 export default function CountryPage({ params }: { params: { country: string } }) {
   const countryName = formatCountryName(params.country);
+  const resources = countryResources[params.country] || [];
 
   const visaOptions = [
     {
@@ -44,7 +89,7 @@ export default function CountryPage({ params }: { params: { country: string } })
       </div>
 
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 space-y-8">
           <Card>
             <CardHeader>
               <CardTitle className="font-headline text-3xl">Visa Options</CardTitle>
@@ -61,6 +106,29 @@ export default function CountryPage({ params }: { params: { country: string } })
               ))}
             </CardContent>
           </Card>
+
+           {resources.length > 0 && (
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline text-3xl flex items-center gap-2"><Globe/> Official Resources</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    {resources.map((resource) => (
+                        <a 
+                            href={resource.url} 
+                            key={resource.name}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between p-4 rounded-lg border hover:bg-muted/50 transition-colors"
+                        >
+                            <span className="font-medium">{resource.name}</span>
+                            <ExternalLink className="h-5 w-5 text-muted-foreground"/>
+                        </a>
+                    ))}
+                </CardContent>
+            </Card>
+           )}
+
         </div>
 
         <div>
