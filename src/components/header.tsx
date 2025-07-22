@@ -17,6 +17,7 @@ import { useState } from 'react';
 const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/explore', label: 'Explore' },
+    { href: '/naturalization', label: 'Path to Citizenship'},
     { href: '/resources', label: 'Resources' },
 ];
 
