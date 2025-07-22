@@ -56,10 +56,69 @@ const countryResources: Record<string, {name: string, url: string}[]> = {
     ]
 }
 
+const employmentAgencies: Record<string, {name: string, url: string}[]> = {
+    'canada': [
+        { name: 'Randstad Canada', url: 'https://www.randstad.ca' },
+        { name: 'Robert Half', url: 'https://www.roberthalf.ca/en' },
+        { name: 'Adecco Canada', url: 'https://www.adecco.ca/en-ca/'}
+    ],
+    'germany': [
+        { name: 'StepStone.de', url: 'https://www.stepstone.de/'},
+        { name: 'Indeed Germany', url: 'https://de.indeed.com/'},
+        { name: 'Xing Jobs', url: 'https://www.xing.com/jobs'}
+    ],
+    'australia': [
+        { name: 'Seek', url: 'https://www.seek.com.au/'},
+        { name: 'Hays Australia', url: 'https://www.hays.com.au/'},
+        { name: 'Adecco Australia', url: 'https://www.adecco.com.au/'}
+    ],
+    'united-states': [
+        { name: 'Robert Half', url: 'https://www.roberthalf.com/' },
+        { name: 'Manpower', url: 'https://www.manpower.com/' },
+        { name: 'Kelly Services', url: 'https://www.kellyservices.us/'}
+    ],
+    'new-zealand': [
+        { name: 'Seek NZ', url: 'https://www.seek.co.nz/' },
+        { name: 'Hays New Zealand', url: 'https://www.hays.net.nz/' },
+        { name: 'Madison', url: 'https://www.madison.co.nz/'}
+    ],
+    'japan': [
+        { name: 'Robert Walters Japan', url: 'https://www.robertwalters.co.jp/' },
+        { name: 'Hays Japan', url: 'https://www.hays.co.jp/' },
+        { name: 'Michael Page Japan', url: 'https://www.michaelpage.co.jp/'}
+    ],
+    'netherlands': [
+        { name: 'Randstad Netherlands', url: 'https://www.randstad.nl/' },
+        { name: 'Tempo-Team', url: 'https://www.tempo-team.nl/' },
+        { name: 'Manpower Netherlands', url: 'https://www.manpower.nl/'}
+    ],
+    'united-arab-emirates': [
+        { name: 'Michael Page UAE', url: 'https://www.michaelpage.ae/' },
+        { name: 'Hays UAE', url: 'https://www.hays.ae/' },
+        { name: 'Robert Half UAE', url: 'https://www.roberthalf.ae/en'}
+    ],
+    'china': [
+        { name: 'Zhaopin', url: 'https://www.zhaopin.com/' },
+        { name: '51job', url: 'https://www.51job.com/' },
+        { name: 'Liepin', url: 'https://www.liepin.com/'}
+    ],
+    'india': [
+        { name: 'Naukri.com', url: 'https://www.naukri.com/' },
+        { name: 'Shine.com', url: 'https://www.shine.com/' },
+        { name: 'Monster India', url: 'https://www.foundit.in/'}
+    ],
+     'united-kingdom': [
+        { name: 'Reed', url: 'https://www.reed.co.uk/' },
+        { name: 'Hays', url: 'https://www.hays.co.uk/' },
+        { name: 'Adecco', url: 'https://www.adecco.co.uk/'}
+    ]
+}
+
 
 export default function CountryPage({ params }: { params: { country: string } }) {
   const countryName = formatCountryName(params.country);
   const resources = countryResources[params.country] || [];
+  const agencies = employmentAgencies[params.country] || [];
 
   const visaOptions = [
     {
@@ -106,6 +165,28 @@ export default function CountryPage({ params }: { params: { country: string } })
               ))}
             </CardContent>
           </Card>
+
+           {agencies.length > 0 && (
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline text-3xl flex items-center gap-2"><Briefcase/> Top Employment Agencies</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    {agencies.map((agency) => (
+                        <a 
+                            href={agency.url} 
+                            key={agency.name}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between p-4 rounded-lg border hover:bg-muted/50 transition-colors"
+                        >
+                            <span className="font-medium">{agency.name}</span>
+                            <ExternalLink className="h-5 w-5 text-muted-foreground"/>
+                        </a>
+                    ))}
+                </CardContent>
+            </Card>
+           )}
 
            {resources.length > 0 && (
             <Card>
