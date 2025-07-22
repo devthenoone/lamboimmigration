@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -18,6 +19,28 @@ export default function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isOpen && messages.length === 0) {
+      setMessages([
+        {
+          sender: 'bot',
+          text: "Hello! I'm the Lambo Global AI assistant. How can I help you find what you're looking for today?",
+        },
+      ]);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+        const viewport = scrollAreaRef.current.querySelector('div');
+        if (viewport) {
+            viewport.scrollTop = viewport.scrollHeight;
+        }
+    }
+  }, [messages]);
+
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,7 +91,7 @@ export default function Chatbot() {
           </Button>
         </CardHeader>
         <CardContent className="flex-1 p-0">
-            <ScrollArea className="h-[340px] p-4">
+            <ScrollArea className="h-[340px] p-4" ref={scrollAreaRef}>
                 <div className="space-y-4">
                 {messages.map((message, index) => (
                     <div
