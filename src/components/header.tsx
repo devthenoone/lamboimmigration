@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
-import { Menu, Globe, ChevronDown, Mountain } from 'lucide-react';
+import { Menu, ChevronDown, Mountain } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
@@ -71,21 +71,6 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="gap-1">
-                <Globe className="h-4 w-4" />
-                <span>EN</span>
-                <ChevronDown className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem>English</DropdownMenuItem>
-              <DropdownMenuItem>Español</DropdownMenuItem>
-              <DropdownMenuItem>Français</DropdownMenuItem>
-              <DropdownMenuItem>العربية</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
           <Button variant="ghost" asChild>
             <Link href="/login">Sign In</Link>
           </Button>
@@ -109,6 +94,7 @@ export default function Header() {
                       <SheetClose asChild key={link.href}>
                         <Link
                           href={link.href}
+                          onClick={() => setIsMobileMenuOpen(false)}
                           className={cn(
                             'text-lg font-medium transition-colors hover:text-foreground',
                             pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
@@ -123,6 +109,7 @@ export default function Header() {
                        <SheetClose asChild key={link.href}>
                          <Link
                           href={link.href}
+                          onClick={() => setIsMobileMenuOpen(false)}
                           className={cn(
                             'text-lg font-medium transition-colors hover:text-foreground pl-4',
                             pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
@@ -135,12 +122,12 @@ export default function Header() {
                 </nav>
               <div className="mt-auto flex flex-col gap-4">
                 <SheetClose asChild>
-                  <Button asChild>
+                  <Button asChild onClick={() => setIsMobileMenuOpen(false)}>
                       <Link href="/login">Sign In</Link>
                   </Button>
                 </SheetClose>
                 <SheetClose asChild>
-                   <Button asChild>
+                   <Button asChild onClick={() => setIsMobileMenuOpen(false)}>
                       <Link href="/signup">Sign Up</Link>
                   </Button>
                 </SheetClose>
