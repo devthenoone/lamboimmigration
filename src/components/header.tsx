@@ -25,6 +25,7 @@ const toolsLinks = [
     { href: '/pathfinder', label: 'Pathfinder' },
     { href: '/document-identifier', label: 'Document AI' },
     { href: '/case-analyzer', label: 'Case Analyzer' },
+    { href: '/translator', label: 'Translator' },
 ]
 
 export default function Header() {
@@ -94,7 +95,6 @@ export default function Header() {
                       <SheetClose asChild key={link.href}>
                         <Link
                           href={link.href}
-                          onClick={() => setIsMobileMenuOpen(false)}
                           className={cn(
                             'text-lg font-medium transition-colors hover:text-foreground',
                             pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
@@ -109,7 +109,6 @@ export default function Header() {
                        <SheetClose asChild key={link.href}>
                          <Link
                           href={link.href}
-                          onClick={() => setIsMobileMenuOpen(false)}
                           className={cn(
                             'text-lg font-medium transition-colors hover:text-foreground pl-4',
                             pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
@@ -122,12 +121,12 @@ export default function Header() {
                 </nav>
               <div className="mt-auto flex flex-col gap-4">
                 <SheetClose asChild>
-                  <Button asChild onClick={() => setIsMobileMenuOpen(false)}>
+                  <Button asChild>
                       <Link href="/login">Sign In</Link>
                   </Button>
                 </SheetClose>
                 <SheetClose asChild>
-                   <Button asChild onClick={() => setIsMobileMenuOpen(false)}>
+                   <Button asChild>
                       <Link href="/signup">Sign Up</Link>
                   </Button>
                 </SheetClose>
