@@ -60,6 +60,51 @@ const lawyers = [
     rating: 4.8,
     reviews: 180,
   },
+  {
+    name: 'Aisha Al-Fahim',
+    country: 'United Arab Emirates',
+    specialties: ['Investor Visa', 'Global Talent'],
+    imageUrl: 'https://placehold.co/100x100.png',
+    aiHint: 'woman in scarf',
+    rating: 4.9,
+    reviews: 195,
+  },
+  {
+    name: 'Raj Patel',
+    country: 'India',
+    specialties: ['Tech & Startup Visas', 'Global Entry'],
+    imageUrl: 'https://placehold.co/100x100.png',
+    aiHint: 'indian man',
+    rating: 4.8,
+    reviews: 160,
+  },
+  {
+    name: 'Li Wei',
+    country: 'China',
+    specialties: ['Business & Work Permits', 'Family Visas'],
+    imageUrl: 'https://placehold.co/100x100.png',
+    aiHint: 'chinese woman',
+    rating: 4.7,
+    reviews: 110,
+  },
+  {
+    name: 'Sven Jansen',
+    country: 'Netherlands',
+    specialties: ['Highly Skilled Migrant', 'Startup Visa'],
+    imageUrl: 'https://placehold.co/100x100.png',
+    aiHint: 'dutch man',
+    rating: 4.9,
+    reviews: 130,
+  },
+  {
+    name: 'Fatima Khan',
+    country: 'United Kingdom',
+    specialties: ['Global Talent', 'Investor Visa', 'Affordable'],
+    imageUrl: 'https://placehold.co/100x100.png',
+    aiHint: 'woman professional',
+    rating: 5.0,
+    reviews: 250,
+  },
 ];
 
 export default function LawyersPage() {
@@ -86,6 +131,11 @@ export default function LawyersPage() {
                 <SelectItem value="usa">USA</SelectItem>
                 <SelectItem value="japan">Japan</SelectItem>
                 <SelectItem value="australia">Australia</SelectItem>
+                <SelectItem value="uae">United Arab Emirates</SelectItem>
+                <SelectItem value="china">China</SelectItem>
+                <SelectItem value="india">India</SelectItem>
+                <SelectItem value="netherlands">Netherlands</SelectItem>
+                <SelectItem value="uk">United Kingdom</SelectItem>
               </SelectContent>
             </Select>
             <Select>

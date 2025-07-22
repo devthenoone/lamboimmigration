@@ -40,6 +40,30 @@ const countries = [
     imageUrl: 'https://placehold.co/600x400.png',
     aiHint: 'Japan flag'
   },
+   {
+    name: 'Netherlands',
+    description: 'A hub for innovation with a high quality of life and a vibrant international community.',
+    imageUrl: 'https://placehold.co/600x400.png',
+    aiHint: 'Netherlands flag'
+  },
+  {
+    name: 'United Arab Emirates',
+    description: 'A global business hub with a dynamic, tax-free environment and modern infrastructure.',
+    imageUrl: 'https://placehold.co/600x400.png',
+    aiHint: 'UAE flag'
+  },
+  {
+    name: 'China',
+    description: 'A rapidly growing economy with a rich history and diverse opportunities.',
+    imageUrl: 'https://placehold.co/600x400.png',
+    aiHint: 'China flag'
+  },
+  {
+    name: 'India',
+    description: 'A vibrant, fast-growing economy with a diverse culture and a large tech industry.',
+    imageUrl: 'https://placehold.co/600x400.png',
+    aiHint: 'India flag'
+  },
 ];
 
 export default function ExplorePage() {

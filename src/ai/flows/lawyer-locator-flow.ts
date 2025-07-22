@@ -34,18 +34,21 @@ const lawyerDirectory = `
 - Gbenjo Law Group (Texas) – West African clients, work/family-based visas.
 - Mutiu Law (Maryland) – DV lottery, student-to-resident transitions.
 - Ayo & Iken PLC – nationwide services for employment and family categories.
+- Affordable Immigration (Nationwide) - Low-cost services for most visa types.
 
 🇨🇦 **Canada**
 - Ravi Jain (Green & Spiegel) – top federal immigration attorney.
 - Evelyn Ackah (Ackah Law) – PR, business immigration.
 - Chugo Immigration Services – African-focused consultancy.
 - Mamann, Sandaluk & Kingwell – refugee/humanitarian representation.
+- Global Dream Immigration (Toronto) - Affordable consultations for students and workers.
 
 🇬🇧 **United Kingdom**
 - Seraphus Solicitors – asylum and EU-based migration.
 - Wilson Solicitors – humanitarian and family law.
 - Duncan Lewis – large team, diverse African migrant clientele.
 - Bindmans LLP – litigation-heavy cases, refugee law.
+- Fatima Khan Associates (London) - Specialized in Global Talent and Investor Visas at affordable rates.
 
 🇩🇪 **Germany**
 - Dr. Derya Dönmez (Berlin) – asylum and BAMF representation.
@@ -61,11 +64,13 @@ const lawyerDirectory = `
 - Carina Ford Immigration Lawyers – refugee and humanitarian focus.
 - VisaEnvoy – popular with African students and workers.
 - Playfair Migration – asylum and skilled worker services.
+- AusGlobal Visas (Sydney) - Affordable services for skilled and partner visas.
 
 🇦🇪 **United Arab Emirates (Dubai)**
 - Y-Axis UAE – global PR and skilled migration for African expats.
 - DM Consultants – Canada, UK, Australia migration.
 - The Migration Firm – investor and skilled work migration.
+- Aisha Al-Fahim Legal (Dubai) - Expertise in investor and global talent visas.
 
 🇸🇬 **Singapore**
 - Immigration@SG – PR and citizenship assistance.
@@ -76,14 +81,27 @@ const lawyerDirectory = `
 - Everaert Advocaten – top-tier immigration law firm.
 - Prakken d’Oliveira – human rights and asylum.
 - Van der Woude de Graaf – reunification and refugee assistance.
+- Dutch Visa Experts (Amsterdam) - Focus on highly skilled migrant and startup visas.
 
 🇨🇭 **Switzerland**
 - Me Hervé Zihiri (Geneva) – Ivorian-born, immigration law.
 - Bourdon Avocats (Geneva) – refugee and PR.
 - Frei & Krauer (Zurich) – broad international migration support.
+
+🇮🇳 **India**
+- Global Visa Advisors (Mumbai) - Tech and startup visa specialists for global destinations.
+- Raj Patel & Associates (Delhi) - Consultation for US, Canada, and UK immigration.
+
+🇨🇳 **China**
+- Sino-Global Visas (Shanghai) - Business and work permit specialists.
+- Li Wei Immigration (Beijing) - Family and spousal visa assistance.
+
+🇯🇵 **Japan**
+- Tokyo Immigration Services - Work and business manager visa support.
+- Kenji Tanaka Legal Office (Osaka) - Specializes in visas for skilled professionals.
 `;
 
-const knownWebsiteCountries = ['United States', 'Canada', 'United Kingdom', 'Germany', 'France', 'Australia', 'Japan', 'New Zealand'];
+const knownWebsiteCountries = ['United States', 'Canada', 'United Kingdom', 'Germany', 'France', 'Australia', 'Japan', 'New Zealand', 'Netherlands', 'United Arab Emirates', 'China', 'India'];
 
 const prompt = ai.definePrompt({
   name: 'lawyerLocatorPrompt',
