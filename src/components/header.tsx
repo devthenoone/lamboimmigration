@@ -29,6 +29,7 @@ const toolsLinks = [
     { href: '/case-analyzer', label: 'Case Analyzer' },
     { href: '/translator', label: 'Translator' },
     { href: '/lawyer-locator', label: 'Lawyer Locator' },
+    { href: '/resume-builder', label: 'Resume Builder' },
 ]
 
 export default function Header() {
