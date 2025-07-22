@@ -24,6 +24,7 @@ const navLinks = [
 const toolsLinks = [
     { href: '/pathfinder', label: 'Pathfinder' },
     { href: '/document-identifier', label: 'Document AI' },
+    { href: '/case-analyzer', label: 'Case Analyzer' },
 ]
 
 export default function Header() {
@@ -105,40 +106,44 @@ export default function Header() {
             <div className="flex flex-col gap-6 p-6">
                 <nav className="flex flex-col gap-4">
                     {navLinks.map((link) => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className={cn(
-                          'text-lg font-medium transition-colors hover:text-foreground',
-                          pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
-                        )}
-                      >
-                        {link.label}
-                      </Link>
+                      <SheetClose asChild key={link.href}>
+                        <Link
+                          href={link.href}
+                          className={cn(
+                            'text-lg font-medium transition-colors hover:text-foreground',
+                            pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
+                          )}
+                        >
+                          {link.label}
+                        </Link>
+                      </SheetClose>
                     ))}
-                    <p className='text-lg font-medium text-muted-foreground'>Tools</p>
+                    <p className='text-lg font-medium text-muted-foreground pt-4'>Tools</p>
                     {toolsLinks.map((link) => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className={cn(
-                          'text-lg font-medium transition-colors hover:text-foreground pl-4',
-                          pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
-                        )}
-                      >
-                        {link.label}
-                      </Link>
+                       <SheetClose asChild key={link.href}>
+                         <Link
+                          href={link.href}
+                          className={cn(
+                            'text-lg font-medium transition-colors hover:text-foreground pl-4',
+                            pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
+                          )}
+                        >
+                          {link.label}
+                        </Link>
+                      </SheetClose>
                     ))}
                 </nav>
               <div className="mt-auto flex flex-col gap-4">
+                <SheetClose asChild>
                   <Button asChild>
-                      <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>Sign In</Link>
+                      <Link href="/login">Sign In</Link>
                   </Button>
-                  <Button asChild>
-                      <Link href="/signup" onClick={() => setIsMobileMenuOpen(false)}>Sign Up</Link>
+                </SheetClose>
+                <SheetClose asChild>
+                   <Button asChild>
+                      <Link href="/signup">Sign Up</Link>
                   </Button>
+                </SheetClose>
               </div>
             </div>
           </SheetContent>
