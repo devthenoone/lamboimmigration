@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -15,6 +16,7 @@ import { useToast } from '@/hooks/use-toast';
 
 const translatorSchema = z.object({
   text: z.string().min(1, 'Please enter some text to translate.'),
+  sourceLanguage: z.string().min(1, 'Please enter a source language.'),
   targetLanguage: z.string().min(1, 'Please enter a target language.'),
 });
 
@@ -27,7 +29,8 @@ export default function TranslatorClient() {
     resolver: zodResolver(translatorSchema),
     defaultValues: {
       text: '',
-      targetLanguage: '',
+      sourceLanguage: 'English',
+      targetLanguage: 'Spanish',
     },
   });
 
@@ -35,7 +38,7 @@ export default function TranslatorClient() {
     setIsLoading(true);
     setResult(null);
     try {
-      const translationResult = await translateText(data);
+      const translationResult = await translateText({ text: data.text, targetLanguage: data.targetLanguage });
       setResult(translationResult);
     } catch (error) {
       console.error('Translation failed', error);
@@ -48,6 +51,17 @@ export default function TranslatorClient() {
       setIsLoading(false);
     }
   };
+
+  const handleSwap = () => {
+    const { text, sourceLanguage, targetLanguage } = form.getValues();
+    if (result?.translatedText) {
+        const originalText = text;
+        form.setValue('text', result.translatedText);
+        form.setValue('sourceLanguage', targetLanguage);
+        form.setValue('targetLanguage', sourceLanguage);
+        setResult({ translatedText: originalText });
+    }
+  }
 
   return (
     <Card>
@@ -71,19 +85,40 @@ export default function TranslatorClient() {
                 </FormItem>
               )}
             />
-            <FormField
-              control={form.control}
-              name="targetLanguage"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Target Language</FormLabel>
-                  <FormControl>
-                    <Input placeholder="e.g., Spanish, Japanese, German" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-4">
+                <FormField
+                control={form.control}
+                name="sourceLanguage"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>From</FormLabel>
+                    <FormControl>
+                        <Input placeholder="e.g., English" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                    </FormItem>
+                )}
+                />
+                 <div className="flex justify-center">
+                    <Button type="button" variant="ghost" size="icon" onClick={handleSwap} className="mt-6">
+                        <Repeat className="h-5 w-5" />
+                        <span className="sr-only">Swap Languages</span>
+                    </Button>
+                </div>
+                <FormField
+                control={form.control}
+                name="targetLanguage"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>To</FormLabel>
+                    <FormControl>
+                        <Input placeholder="e.g., Spanish" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                    </FormItem>
+                )}
+                />
+            </div>
             <Button type="submit" disabled={isLoading} className="w-full">
               {isLoading ? (
                 <>
@@ -106,11 +141,6 @@ export default function TranslatorClient() {
             <div className="space-y-4">
                <Textarea readOnly value={result.translatedText} className="min-h-[150px] bg-background" />
             </div>
-            <Button variant="ghost" size="sm" className="mt-2" onClick={() => {
-                const originalText = form.getValues('text');
-                form.setValue('text', result.translatedText);
-                setResult({ translatedText: originalText });
-            }}><Repeat className="mr-2 h-4 w-4"/>Swap</Button>
           </div>
         )}
       </CardContent>
