@@ -17,19 +17,19 @@ import LanguageSwitcher from './language-switcher';
 
 const navLinks = [
     { href: '/', label: 'Home' },
-    { href: '/explore', label: 'Explore' },
-    { href: '/naturalization', label: 'Path to Citizenship'},
+    { href: '/explore', label: 'Explore Destinations' },
+    { href: '/naturalization', label: 'Citizenship' },
     { href: '/resources', label: 'Resources' },
     { href: '/about', label: 'About Us'},
 ];
 
-const toolsLinks = [
-    { href: '/pathfinder', label: 'Pathfinder' },
-    { href: '/document-identifier', label: 'Document AI' },
-    { href: '/case-analyzer', label: 'Case Analyzer' },
-    { href: '/translator', label: 'Translator' },
-    { href: '/lawyer-locator', label: 'Lawyer Locator' },
-    { href: '/resume-builder', label: 'Resume Builder' },
+const servicesLinks = [
+    { href: '/pathfinder', label: 'Visa Pathfinder' },
+    { href: '/case-analyzer', label: 'AI Case Analyzer' },
+    { href: '/resume-builder', label: 'AI Resume Builder' },
+    { href: '/document-identifier', label: 'AI Document Identifier' },
+    { href: '/translator', label: 'AI Translator' },
+    { href: '/lawyer-locator', label: 'AI Lawyer Locator' },
 ]
 
 export default function Header() {
@@ -60,13 +60,19 @@ export default function Header() {
           ))}
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="gap-1 text-sm font-medium text-muted-foreground">
-                        <span>Tools</span>
+                    <Button variant="ghost" className={cn(
+                        'gap-1 text-sm font-medium text-muted-foreground',
+                        pathname.startsWith('/pathfinder') || pathname.startsWith('/case-analyzer') || pathname.startsWith('/resume-builder') || pathname.startsWith('/document-identifier') || pathname.startsWith('/translator') || pathname.startsWith('/lawyer-locator') || pathname.startsWith('/services') ? 'text-foreground' : 'text-muted-foreground'
+                        )}>
+                        <span>Services</span>
                         <ChevronDown className="h-4 w-4" />
                     </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                    {toolsLinks.map((link) => (
+                <DropdownMenuContent align="start">
+                    <DropdownMenuItem asChild>
+                        <Link href="/services">All Services</Link>
+                    </DropdownMenuItem>
+                    {servicesLinks.map((link) => (
                         <DropdownMenuItem key={link.href} asChild>
                             <Link href={link.href}>{link.label}</Link>
                         </DropdownMenuItem>
@@ -109,8 +115,9 @@ export default function Header() {
                           {link.label}
                         </Link>
                     ))}
-                    <p className='text-lg font-medium text-muted-foreground pt-4'>Tools</p>
-                    {toolsLinks.map((link) => (
+                    <p className='text-lg font-medium text-muted-foreground pt-4'>Services</p>
+                    <Link href="/services" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-muted-foreground transition-colors hover:text-foreground">All Services</Link>
+                    {servicesLinks.map((link) => (
                          <Link
                           key={link.href}
                           href={link.href}

@@ -4,7 +4,7 @@ import { Mountain, Twitter, Linkedin, Facebook } from 'lucide-react';
 export default function Footer() {
   return (
     <footer className="w-full border-t bg-white">
-      <div className="container mx-auto grid grid-cols-2 gap-8 px-4 py-12 md:grid-cols-4">
+      <div className="container mx-auto grid grid-cols-2 gap-8 px-4 py-12 md:grid-cols-5">
         <div className="col-span-2 space-y-4 pr-8 md:col-span-1">
           <Link href="/" className="flex items-center gap-2 font-bold">
             <Mountain className="h-6 w-6 text-primary" />
@@ -15,24 +15,32 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <h4 className="mb-4 font-headline font-semibold">Quick Links</h4>
+          <h4 className="mb-4 font-headline font-semibold">Destinations</h4>
           <ul className="space-y-2">
-            <li><Link href="/explore" className="text-sm text-muted-foreground hover:text-primary">Explore</Link></li>
-            <li><Link href="/pathfinder" className="text-sm text-muted-foreground hover:text-primary">Pathfinder</Link></li>
-            <li><Link href="/lawyers" className="text-sm text-muted-foreground hover:text-primary">Find a Lawyer</Link></li>
-            <li><Link href="/resources" className="text-sm text-muted-foreground hover:text-primary">Resources</Link></li>
+            <li><Link href="/explore" className="text-sm text-muted-foreground hover:text-primary">All Destinations</Link></li>
+            <li><Link href="/explore/canada" className="text-sm text-muted-foreground hover:text-primary">Canada</Link></li>
+            <li><Link href="/explore/germany" className="text-sm text-muted-foreground hover:text-primary">Germany</Link></li>
+            <li><Link href="/explore/australia" className="text-sm text-muted-foreground hover:text-primary">Australia</Link></li>
           </ul>
         </div>
         <div>
-          <h4 className="mb-4 font-headline font-semibold">Support</h4>
+          <h4 className="mb-4 font-headline font-semibold">Services</h4>
+          <ul className="space-y-2">
+            <li><Link href="/services" className="text-sm text-muted-foreground hover:text-primary">All Services</Link></li>
+            <li><Link href="/pathfinder" className="text-sm text-muted-foreground hover:text-primary">Visa Pathfinder</Link></li>
+            <li><Link href="/case-analyzer" className="text-sm text-muted-foreground hover:text-primary">Case Analyzer</Link></li>
+            <li><Link href="/lawyer-locator" className="text-sm text-muted-foreground hover:text-primary">Lawyer Locator</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="mb-4 font-headline font-semibold">Company</h4>
           <ul className="space-y-2">
             <li><Link href="/about" className="text-sm text-muted-foreground hover:text-primary">About Us</Link></li>
-            <li><Link href="/faq" className="text-sm text-muted-foreground hover:text-primary">FAQ</Link></li>
-            <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-primary">Contact Us</Link></li>
-            <li><Link href="/dashboard" className="text-sm text-muted-foreground hover:text-primary">Client Hub</Link></li>
+            <li><Link href="/resources" className="text-sm text-muted-foreground hover:text-primary">Resources</Link></li>
+             <li><Link href="/dashboard" className="text-sm text-muted-foreground hover:text-primary">Client Hub</Link></li>
           </ul>
         </div>
-        <div>
+         <div>
           <h4 className="mb-4 font-headline font-semibold">Legal</h4>
           <ul className="space-y-2">
             <li><Link href="/privacy" className="text-sm text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
