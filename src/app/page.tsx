@@ -1,5 +1,6 @@
-import LandingPageContent from '@/app/landing-page-content';
+import {redirect} from 'next/navigation';
 
-export default function Home() {
-  return <LandingPageContent />;
+// This page only renders for the root `/` path
+export default function RootPage() {
+  redirect('/en');
 }
