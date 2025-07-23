@@ -1,7 +1,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, FileCheck2, UserCheck, Search, FileSignature, Bot } from 'lucide-react';
+import { ArrowRight, FileCheck2, UserCheck, Search, FileSignature, Bot, FilePenLine } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -19,7 +19,7 @@ const services = [
       link: '/case-analyzer',
     },
     {
-      icon: <FileSignature className="h-10 w-10 text-primary" />,
+      icon: <FilePenLine className="h-10 w-10 text-primary" />,
       title: 'Resume Builder',
       description: 'Create a professional resume tailored for global job markets.',
       link: '/resume-builder',
