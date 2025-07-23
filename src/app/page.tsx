@@ -1,6 +1,5 @@
-import {redirect} from 'next/navigation';
- 
-// This is the root page of your site, it redirects to the default locale
-export default function RootPage() {
-  redirect('/en');
+import LandingPageContent from '@/app/landing-page-content';
+
+export default function Home() {
+  return <LandingPageContent />;
 }
