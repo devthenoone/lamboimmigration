@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, FileCheck2, UserCheck, Search, FileSignature, Bot, FilePenLine } from 'lucide-react';
+import { ArrowRight, FileCheck2, UserCheck, Search, Bot, FilePenLine } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -52,7 +52,7 @@ const howItWorksSteps = [
   },
 ];
 
-export default function LandingPage() {
+export default function LandingPageContent() {
   return (
     <div className="flex flex-col">
       <section className="w-full bg-white">

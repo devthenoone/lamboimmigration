@@ -1,5 +1,5 @@
-import LandingPage from '@/app/landing/page';
+import LandingPageContent from '@/app/landing-page-content';
 
 export default function Home() {
-  return <LandingPage />;
+  return <LandingPageContent />;
 }
