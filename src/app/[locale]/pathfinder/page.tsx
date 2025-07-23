@@ -1,3 +1,5 @@
+'use client';
+
 import PathfinderClient from './pathfinder-client';
 
 export default function PathfinderPage() {
