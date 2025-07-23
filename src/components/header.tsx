@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -10,7 +9,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, ChevronDown, Mountain } from 'lucide-react';
-import { usePathname, Link } from 'next-intl/navigation';
+import { Link, usePathname } from 'next-intl/navigation';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import LanguageSwitcher from './language-switcher';

@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Link, usePathname } from 'next-intl/navigation';
