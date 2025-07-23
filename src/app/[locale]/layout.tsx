@@ -1,5 +1,3 @@
-
-
 import type { Metadata } from 'next';
 import '../globals.css';
 import { Toaster } from '@/components/ui/toaster';
@@ -10,7 +8,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, unstable_setRequestLocale } from 'next-intl/server';
 
 export const metadata: Metadata = {
-  title: 'Lambo Global - Your Immigration Partner',
+  title: 'GlobalRoam - Your Immigration Partner',
   description: 'Your gateway to global opportunities and immigration guidance.',
 };
 

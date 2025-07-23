@@ -1,7 +1,7 @@
+
 'use client';
 
-import { usePathname } from 'next/navigation';
-import { Link } from 'next-intl/navigation';
+import { Link, usePathname } from 'next-intl/navigation';
 import { Mountain, Twitter, Linkedin, Facebook } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
