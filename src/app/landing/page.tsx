@@ -1,4 +1,3 @@
-
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, FileCheck2, UserCheck, Search, FileSignature, Bot, FilePenLine } from 'lucide-react';

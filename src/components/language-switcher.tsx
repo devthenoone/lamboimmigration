@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -47,6 +46,12 @@ export default function LanguageSwitcher() {
           onClick={() => handleLanguageChange('es')}
         >
           Español
+        </DropdownMenuItem>
+         <DropdownMenuItem
+          disabled={locale === 'ar'}
+          onClick={() => handleLanguageChange('ar')}
+        >
+          العربية
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
