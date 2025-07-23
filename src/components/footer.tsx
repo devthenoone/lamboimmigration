@@ -1,5 +1,7 @@
 
-import Link from 'next/link';
+'use client';
+
+import { Link } from 'next-intl/client';
 import { Mountain, Twitter, Linkedin, Facebook } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
