@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, FileCheck2, UserCheck, Search, FileSignature, Bot } from 'lucide-react';
@@ -62,7 +63,7 @@ export default function LandingPage() {
               Your Global Migration Journey Starts Here
             </h1>
             <p className="text-lg text-muted-foreground md:text-xl">
-              Lambo Global Migration Services is your trusted partner in navigating the complexities of immigration. Explore opportunities, get clear guidance, and connect with experts to achieve your dreams.
+              GlobalRoam Migration Services is your trusted partner in navigating the complexities of immigration. Explore opportunities, get clear guidance, and connect with experts to achieve your dreams.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center md:justify-start">
               <Button asChild size="lg" className="font-bold uppercase">

@@ -1,28 +1,29 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 240 50% 98%; /* Soft Cream #FFFDF7 equivalent */
-    --foreground: 220 13% 21%; /* Charcoal #1F2937 */
-    --card: 240 50% 100%; /* White */
-    --card-foreground: 220 13% 21%;
-    --popover: 240 50% 100%;
-    --popover-foreground: 220 13% 21%;
-    --primary: 221 65% 32%; /* Indigo Blue #1E3A8A */
-    --primary-foreground: 0 0% 98%;
-    --secondary: 158 84% 39%; /* Emerald Green #10B981 */
-    --secondary-foreground: 0 0% 98%;
-    --muted: 210 40% 96.1%; /* Light Gray for section backgrounds */
-    --muted-foreground: 215 14% 45%;
-    --accent: 38 96% 71%; /* Accent Gold #FDBA74 */
-    --accent-foreground: 220 13% 21%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221 65% 32%;
+    --background: 220 40% 96.1%; /* Light Blue #E6EBF5 */
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 44% 41%; /* Deep Blue #3B5998 */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 40% 96.1%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 40% 96.1%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 195 35% 58%; /* Soft Teal #70A1AF */
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 44% 41%;
     --radius: 0.5rem;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
@@ -32,25 +33,25 @@
   }
 
   .dark {
-    --background: 220 13% 18%; /* Dark Charcoal */
-    --foreground: 0 0% 98%;
-    --card: 220 13% 18%;
-    --card-foreground: 0 0% 98%;
-    --popover: 220 13% 18%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 215 60% 55%; /* Lighter Indigo for dark mode */
-    --primary-foreground: 0 0% 98%;
-    --secondary: 158 84% 45%; /* Lighter Emerald for dark mode */
-    --secondary-foreground: 0 0% 98%;
-    --muted: 220 13% 23%;
-    --muted-foreground: 0 0% 60%;
-    --accent: 38 96% 71%;
-    --accent-foreground: 220 13% 21%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 221 44% 41%;
+    --secondary: 220 13% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 13% 18%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 195 35% 58%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
     --border: 220 13% 28%;
     --input: 220 13% 28%;
-    --ring: 38 96% 71%;
+    --ring: 195 35% 58%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;

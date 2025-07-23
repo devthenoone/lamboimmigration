@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Link } from 'next-intl/client';
+import { Link, usePathname } from 'next-intl/navigation';
 import { Mountain, Twitter, Linkedin, Facebook } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
@@ -14,7 +14,7 @@ export default function Footer() {
         <div className="col-span-2 space-y-4 pr-8 md:col-span-1">
           <Link href="/" className="flex items-center gap-2 font-bold">
             <Mountain className="h-6 w-6 text-primary" />
-            <span className="font-headline text-xl font-bold text-primary">Lambo Global</span>
+            <span className="font-headline text-xl font-bold text-primary">GlobalRoam</span>
           </Link>
           <p className="text-sm text-muted-foreground">
             {t('tagline')}
@@ -57,7 +57,7 @@ export default function Footer() {
       <div className="border-t">
         <div className="container mx-auto flex flex-col items-center justify-between px-4 py-4 sm:flex-row">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Lambo Global Migration Services. {t('copyright')}
+            © {new Date().getFullYear()} GlobalRoam Migration Services. {t('copyright')}
           </p>
           <div className="flex gap-4 mt-4 sm:mt-0">
             <Link href="#" className="text-muted-foreground hover:text-primary" aria-label="Twitter">
