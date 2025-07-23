@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, unstable_setRequestLocale } from 'next-intl/server';
 import '../globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import Chatbot from '@/components/chatbot';
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, unstable_setRequestLocale } from 'next-intl/server';
 
 export const metadata: Metadata = {
   title: 'Lambo Global Migration Services - Your Immigration Partner',
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     'Your gateway to global opportunities and immigration guidance.',
 };
 
-export default async function LocaleLayout({
+export default function LocaleLayout({
   children,
   params: { locale },
 }: Readonly<{
@@ -21,7 +21,8 @@ export default async function LocaleLayout({
   params: { locale: string };
 }>) {
   unstable_setRequestLocale(locale);
-  const messages = await getMessages();
+  // Using `getMessages` is recommended for providing messages to the client
+  const messages = getMessages();
 
   return (
     <html lang={locale} suppressHydrationWarning>
