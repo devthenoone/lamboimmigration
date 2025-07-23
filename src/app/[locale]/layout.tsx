@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { NextIntlClientProvider, useMessages } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import '../globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import Chatbot from '@/components/chatbot';
+import Providers from './providers';
 
 export const metadata: Metadata = {
   title: 'GlobalRoam - Your Immigration Partner',
@@ -37,7 +37,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="font-body bg-background text-foreground antialiased">
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <Providers messages={messages} locale={locale}>
           <div className="flex min-h-screen flex-col">
             <Header />
             <main className="flex-1">{children}</main>
@@ -45,7 +45,7 @@ export default async function LocaleLayout({
           </div>
           <Chatbot />
           <Toaster />
-        </NextIntlClientProvider>
+        </Providers>
       </body>
     </html>
   );
