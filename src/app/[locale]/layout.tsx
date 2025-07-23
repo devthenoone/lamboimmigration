@@ -8,7 +8,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, unstable_setRequestLocale } from 'next-intl/server';
 
 export const metadata: Metadata = {
-  title: 'GlobalRoam - Your Immigration Partner',
+  title: 'Lambo Global Migration Services - Your Immigration Partner',
   description: 'Your gateway to global opportunities and immigration guidance.',
 };
 
