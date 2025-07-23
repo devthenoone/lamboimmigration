@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, unstable_setRequestLocale } from 'next-intl/server';
+import { NextIntlClientProvider, useMessages } from 'next-intl';
+import { unstable_setRequestLocale } from 'next-intl/server';
 import '../globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/header';
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     'Your gateway to global opportunities and immigration guidance.',
 };
 
-export default async function LocaleLayout({
+export default function LocaleLayout({
   children,
   params: { locale },
 }: Readonly<{
@@ -21,7 +21,7 @@ export default async function LocaleLayout({
   params: { locale: string };
 }>) {
   unstable_setRequestLocale(locale);
-  const messages = await getMessages();
+  const messages = useMessages();
 
   return (
     <html lang={locale} suppressHydrationWarning>
