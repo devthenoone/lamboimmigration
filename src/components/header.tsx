@@ -64,7 +64,7 @@ export default function Header() {
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className={cn(
                 'gap-1 text-sm font-medium',
-                pathname.startsWith('/pathfinder') || pathname.startsWith('/case-analyzer') || pathname.startsWith('/resume-builder') || pathname.startsWith('/document-identifier') || pathname.startsWith('/translator') || pathname.startsWith('/lawyer-locator') || pathname.startsWith('/services') ? 'text-foreground' : 'text-muted-foreground'
+                 pathname.startsWith('/services') || pathname.startsWith('/pathfinder') || pathname.startsWith('/case-analyzer') || pathname.startsWith('/resume-builder') || pathname.startsWith('/document-identifier') || pathname.startsWith('/translator') || pathname.startsWith('/lawyer-locator') ? 'text-foreground' : 'text-muted-foreground'
               )}>
                 <span>{t('services.title')}</span>
                 <ChevronDown className="h-4 w-4" />
@@ -100,6 +100,10 @@ export default function Header() {
           </SheetTrigger>
           <SheetContent side="right">
             <div className="flex flex-col gap-6 p-6">
+               <Link href="/" className="flex items-center gap-2 font-bold" onClick={() => setIsMobileMenuOpen(false)}>
+                <Mountain className="h-6 w-6 text-primary" />
+                <span className="font-headline text-xl font-bold text-primary">GlobalRoam</span>
+              </Link>
               <nav className="flex flex-col gap-4">
                 {navLinks.map((link) => (
                   <Link
@@ -114,7 +118,7 @@ export default function Header() {
                     {link.label}
                   </Link>
                 ))}
-                <p className='text-lg font-medium text-muted-foreground pt-4'>{t('services.title')}</p>
+                <p className='text-lg font-medium text-muted-foreground pt-4 border-t'>{t('services.title')}</p>
                 {servicesLinks.map((link) => (
                   <Link
                     key={link.href}
