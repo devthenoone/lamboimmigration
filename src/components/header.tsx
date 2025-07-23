@@ -8,11 +8,11 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, ChevronDown, Mountain, Globe } from 'lucide-react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { Menu, ChevronDown, Mountain } from 'lucide-react';
+import { Link, usePathname } from 'next-intl/navigation';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
+import LanguageSwitcher from './language-switcher';
 
 export default function Header() {
   const pathname = usePathname();
@@ -79,10 +79,7 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
-            <Button variant="ghost" size="icon">
-                <Globe className="h-5 w-5" />
-                <span className="sr-only">Change language</span>
-            </Button>
+          <LanguageSwitcher />
           <Button variant="ghost" asChild>
             <Link href="/login">Sign In</Link>
           </Button>
@@ -135,10 +132,7 @@ export default function Header() {
                 ))}
               </nav>
               <div className="mt-auto flex flex-col gap-4">
-                <Button variant="ghost" size="icon">
-                    <Globe className="h-5 w-5" />
-                    <span className="sr-only">Change language</span>
-                </Button>
+                 <LanguageSwitcher />
                 <Button asChild>
                   <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>Sign In</Link>
                 </Button>
