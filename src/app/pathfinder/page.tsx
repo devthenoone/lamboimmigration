@@ -1,4 +1,4 @@
-import PathfinderClient from '@/app/[locale]/pathfinder/pathfinder-client';
+import PathfinderClient from '@/app/pathfinder/pathfinder-client';
 
 export default function PathfinderPage() {
   return (
