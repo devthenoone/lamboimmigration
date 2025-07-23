@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FileText, CalendarClock, Bookmark } from 'lucide-react';
@@ -46,7 +47,7 @@ export default function DashboardPage() {
               <CalendarClock className="h-16 w-16 text-muted-foreground/50" />
               <h3 className="font-semibold text-xl">No consultations scheduled</h3>
               <p className="text-muted-foreground">Find and book an appointment with an immigration expert.</p>
-              <Button>Find a Lawyer</Button>
+              <Button asChild><Link href="/lawyers">Find a Lawyer</Link></Button>
             </CardContent>
           </Card>
         </TabsContent>
@@ -61,7 +62,7 @@ export default function DashboardPage() {
               <Bookmark className="h-16 w-16 text-muted-foreground/50" />
               <h3 className="font-semibold text-xl">No saved resources</h3>
               <p className="text-muted-foreground">Browse our library and save items for easy access later.</p>
-              <Button>Browse Library</Button>
+              <Button asChild><Link href="/resources">Browse Library</Link></Button>
             </CardContent>
           </Card>
         </TabsContent>
