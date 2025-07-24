@@ -1,22 +1,21 @@
 // src/app/[locale]/layout.tsx
-'use client';
-
 import type { ReactNode } from 'react';
 import { NextIntlClientProvider, useMessages } from 'next-intl';
+import { getMessages } from 'next-intl/server';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import Chatbot from '@/components/chatbot';
 import { Toaster } from '@/components/ui/toaster';
 import '../globals.css';
 
-export default function LocaleLayout({
+export default async function LocaleLayout({
   children,
   params: { locale },
 }: {
   children: ReactNode;
   params: { locale: string };
 }) {
-  const messages = useMessages();
+  const messages = await getMessages();
 
   return (
     <html lang={locale} suppressHydrationWarning>
