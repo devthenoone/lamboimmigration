@@ -1,6 +1,10 @@
 'use client';
 
 import { NextIntlClientProvider } from 'next-intl';
+import Header from '@/components/header';
+import Footer from '@/components/footer';
+import Chatbot from '@/components/chatbot';
+import { Toaster } from '@/components/ui/toaster';
 
 export default function Providers({
   children,
@@ -13,7 +17,13 @@ export default function Providers({
 }) {
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
-      {children}
+      <div className="flex min-h-screen flex-col">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </div>
+      <Chatbot />
+      <Toaster />
     </NextIntlClientProvider>
   );
 }

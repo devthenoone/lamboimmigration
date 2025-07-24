@@ -1,10 +1,6 @@
 import type { Metadata } from 'next';
 import { getMessages } from 'next-intl/server';
 import '../globals.css';
-import { Toaster } from '@/components/ui/toaster';
-import Header from '@/components/header';
-import Footer from '@/components/footer';
-import Chatbot from '@/components/chatbot';
 import Providers from './providers';
 
 export const metadata: Metadata = {
@@ -38,13 +34,7 @@ export default async function LocaleLayout({
       </head>
       <body className="font-body bg-background text-foreground antialiased">
         <Providers messages={messages} locale={locale}>
-          <div className="flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-          <Chatbot />
-          <Toaster />
+          {children}
         </Providers>
       </body>
     </html>
