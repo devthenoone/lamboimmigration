@@ -1,4 +1,3 @@
-// src/app/[locale]/layout.tsx
 import type { ReactNode } from 'react';
 import { getMessages } from 'next-intl/server';
 import Providers from './providers';
