@@ -1,11 +1,7 @@
 // src/app/[locale]/layout.tsx
 import type { ReactNode } from 'react';
-import { NextIntlClientProvider, useMessages } from 'next-intl';
 import { getMessages } from 'next-intl/server';
-import Header from '@/components/header';
-import Footer from '@/components/footer';
-import Chatbot from '@/components/chatbot';
-import { Toaster } from '@/components/ui/toaster';
+import Providers from './providers';
 import '../globals.css';
 
 export default async function LocaleLayout({
@@ -32,15 +28,9 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="font-body bg-background text-foreground antialiased">
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <div className="flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-          <Chatbot />
-          <Toaster />
-        </NextIntlClientProvider>
+        <Providers messages={messages} locale={locale}>
+          {children}
+        </Providers>
       </body>
     </html>
   );
