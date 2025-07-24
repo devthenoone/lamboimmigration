@@ -1,22 +1,22 @@
-import type { Metadata } from 'next';
-import { getMessages } from 'next-intl/server';
+// src/app/[locale]/layout.tsx
+'use client';
+
+import type { ReactNode } from 'react';
+import { NextIntlClientProvider, useMessages } from 'next-intl';
+import Header from '@/components/header';
+import Footer from '@/components/footer';
+import Chatbot from '@/components/chatbot';
+import { Toaster } from '@/components/ui/toaster';
 import '../globals.css';
-import Providers from './providers';
 
-export const metadata: Metadata = {
-  title: 'GlobalRoam - Your Immigration Partner',
-  description:
-    'Your gateway to global opportunities and immigration guidance.',
-};
-
-export default async function LocaleLayout({
+export default function LocaleLayout({
   children,
   params: { locale },
-}: Readonly<{
-  children: React.ReactNode;
+}: {
+  children: ReactNode;
   params: { locale: string };
-}>) {
-  const messages = await getMessages();
+}) {
+  const messages = useMessages();
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -33,9 +33,15 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="font-body bg-background text-foreground antialiased">
-        <Providers messages={messages} locale={locale}>
-          {children}
-        </Providers>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <div className="flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+          <Chatbot />
+          <Toaster />
+        </NextIntlClientProvider>
       </body>
     </html>
   );
