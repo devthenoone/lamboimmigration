@@ -1,6 +1,7 @@
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+
 import { ReactNode } from 'react';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getLocale } from 'next-intl/server';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import Chatbot from '@/components/chatbot';
@@ -13,8 +14,10 @@ type Props = {
 
 export default async function LocaleLayout({
   children,
-  params: { locale },
+  params,
 }: Props) {
+  // Using getLocale() is the new way to get the locale in a server component
+  const locale = await getLocale();
   const messages = await getMessages();
 
   return (
