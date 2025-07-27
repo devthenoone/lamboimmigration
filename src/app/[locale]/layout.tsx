@@ -1,25 +1,21 @@
-import type { ReactNode } from 'react';
-import { notFound } from 'next/navigation';
-import { NextIntlClientProvider, useMessages } from 'next-intl';
-import { getRequestConfig } from 'next-intl/server';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages } from 'next-intl/server';
+import { ReactNode } from 'react';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import Chatbot from '@/components/chatbot';
 import { Toaster } from '@/components/ui/toaster';
 
+type Props = {
+  children: ReactNode;
+  params: { locale: string };
+};
+
 export default async function LocaleLayout({
   children,
   params: { locale },
-}: {
-  children: ReactNode;
-  params: { locale: string };
-}) {
-  let messages;
-  try {
-    messages = (await import(`@/messages/${locale}.json`)).default;
-  } catch (error) {
-    notFound();
-  }
+}: Props) {
+  const messages = await getMessages();
 
   return (
     <html lang={locale} suppressHydrationWarning>
