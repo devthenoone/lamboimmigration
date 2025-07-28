@@ -1,8 +1,15 @@
 
-
 import { ReactNode } from 'react';
 import { getMessages } from 'next-intl/server';
 import Providers from '@/components/providers';
+import { Inter, Space_Grotesk } from 'next/font/google';
+import { cn } from '@/lib/utils';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+});
 
 type Props = {
   children: ReactNode;
@@ -17,19 +24,13 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="font-body bg-background text-foreground antialiased">
+      <body
+        className={cn(
+          'font-body bg-background text-foreground antialiased',
+          inter.variable,
+          spaceGrotesk.variable
+        )}
+      >
         <Providers messages={messages} locale={locale}>
           {children}
         </Providers>
