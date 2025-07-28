@@ -1,25 +1,22 @@
 
 import { ReactNode } from 'react';
-import { NextIntlClientProvider, useMessages } from 'next-intl';
-import Header from '@/components/header';
-import Footer from '@/components/footer';
-import Chatbot from '@/components/chatbot';
-import { Toaster } from '@/components/ui/toaster';
+import { getMessages } from 'next-intl/server';
+import Providers from '@/components/providers';
 
 type Props = {
   children: ReactNode;
   params: { locale: string };
 };
 
-export default function LocaleLayout({
+export default async function LocaleLayout({
   children,
   params: { locale },
 }: Props) {
-  const messages = useMessages();
+  const messages = await getMessages();
 
   return (
     <html lang={locale} suppressHydrationWarning>
-       <head>
+      <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -32,15 +29,9 @@ export default function LocaleLayout({
         />
       </head>
       <body className="font-body bg-background text-foreground antialiased">
-        <NextIntlClientProvider locale={locale} messages={messages}>
-            <div className="flex min-h-screen flex-col">
-                <Header />
-                <main className="flex-1">{children}</main>
-                <Footer />
-            </div>
-            <Chatbot />
-            <Toaster />
-        </NextIntlClientProvider>
+        <Providers messages={messages} locale={locale}>
+          {children}
+        </Providers>
       </body>
     </html>
   );
