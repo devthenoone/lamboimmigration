@@ -1,9 +1,14 @@
 
 import { ReactNode } from 'react';
-import { getMessages, unstable_setRequestLocale } from 'next-intl/server';
-import Providers from '@/components/providers';
+import { getMessages } from 'next-intl/server';
+import { NextIntlClientProvider } from 'next-intl';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import { cn } from '@/lib/utils';
+import Header from '@/components/header';
+import Footer from '@/components/footer';
+import Chatbot from '@/components/chatbot';
+import { Toaster } from '@/components/ui/toaster';
+
 
 const inter = Inter({
   subsets: ['latin'],
@@ -30,8 +35,7 @@ export default async function LocaleLayout({
   children,
   params: { locale },
 }: Props) {
-  unstable_setRequestLocale(locale);
-  const messages = await getMessages();
+  const messages = await getMessages({locale});
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -42,9 +46,15 @@ export default async function LocaleLayout({
           spaceGrotesk.variable
         )}
       >
-        <Providers messages={messages} locale={locale}>
-          {children}
-        </Providers>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+           <div className="flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <Chatbot />
+            <Toaster />
+          </div>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
