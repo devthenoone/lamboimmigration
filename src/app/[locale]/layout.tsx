@@ -9,7 +9,6 @@ import Footer from '@/components/footer';
 import Chatbot from '@/components/chatbot';
 import { Toaster } from '@/components/ui/toaster';
 
-
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
