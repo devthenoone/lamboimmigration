@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { UserCheck, Search, FileSignature, Languages, FileText, ArrowRight, Case, Users } from "lucide-react";
+import { UserCheck, Search, FileSignature, Languages, FileText, ArrowRight, Briefcase, Users } from "lucide-react";
 
 const services = [
     {
