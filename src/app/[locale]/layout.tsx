@@ -33,7 +33,7 @@ export default async function LocaleLayout({
   children,
   params: { locale },
 }: Props) {
-  const messages = await getMessages({locale});
+  const messages = await getMessages();
 
   return (
     <html lang={locale} suppressHydrationWarning>
