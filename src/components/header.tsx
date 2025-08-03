@@ -64,7 +64,7 @@ export default function Header() {
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className={cn(
                 'gap-1 text-sm font-medium',
-                 pathname.startsWith('/services') || pathname.startsWith('/pathfinder') || pathname.startsWith('/case-analyzer') || pathname.startsWith('/resume-builder') || pathname.startsWith('/document-identifier') || pathname.startsWith('/translator') || pathname.startsWith('/lawyer-locator') ? 'text-foreground' : 'text-muted-foreground'
+                 pathname.startsWith('/pathfinder') || pathname.startsWith('/case-analyzer') || pathname.startsWith('/resume-builder') || pathname.startsWith('/document-identifier') || pathname.startsWith('/translator') || pathname.startsWith('/lawyer-locator') ? 'text-foreground' : 'text-muted-foreground'
               )}>
                 <span>{t('services.title')}</span>
                 <ChevronDown className="h-4 w-4" />
