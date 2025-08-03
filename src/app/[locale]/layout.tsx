@@ -1,4 +1,3 @@
-
 import { ReactNode } from 'react';
 import { getMessages } from 'next-intl/server';
 import { NextIntlClientProvider } from 'next-intl';
@@ -34,7 +33,7 @@ export default async function LocaleLayout({
   children,
   params: { locale },
 }: Props) {
-  const messages = await getMessages({locale});
+  const messages = await getMessages();
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -46,7 +45,7 @@ export default async function LocaleLayout({
         )}
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
-           <div className="flex min-h-screen flex-col">
+          <div className="flex min-h-screen flex-col">
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
