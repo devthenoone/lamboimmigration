@@ -1,7 +1,7 @@
 import type {NextConfig} from 'next';
 import createWithIntlPlugin from 'next-intl/plugin';
 
-const withIntl = createWithIntlPlugin('./i18n.ts');
+const withIntl = createWithIntlPlugin('src/i18n.ts');
 
 const nextConfig: NextConfig = {
   /* config options here */
