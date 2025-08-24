@@ -10,7 +10,7 @@ type Props = {
   children: ReactNode;
 };
 
-export function Providers({ children}: Props) {
+export function Providers({ children }: Props) {
   return (
       <div className="flex min-h-screen flex-col">
         <Header />
