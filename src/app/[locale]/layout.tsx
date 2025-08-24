@@ -40,9 +40,11 @@ export default function LocaleLayout({
           spaceGrotesk.variable
         )}
       >
-        <Providers locale={locale} messages={messages}>
-          {children}
-        </Providers>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <Providers>
+            {children}
+          </Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
