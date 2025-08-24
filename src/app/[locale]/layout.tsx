@@ -2,10 +2,7 @@ import { ReactNode } from 'react';
 import { NextIntlClientProvider, useMessages } from 'next-intl';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import { cn } from '@/lib/utils';
-import Header from '@/components/header';
-import Footer from '@/components/footer';
-import Chatbot from '@/components/chatbot';
-import { Toaster } from '@/components/ui/toaster';
+import { Providers } from '@/components/providers';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -43,15 +40,9 @@ export default function LocaleLayout({
           spaceGrotesk.variable
         )}
       >
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <div className="flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-            <Chatbot />
-            <Toaster />
-          </div>
-        </NextIntlClientProvider>
+        <Providers locale={locale} messages={messages}>
+          {children}
+        </Providers>
       </body>
     </html>
   );
