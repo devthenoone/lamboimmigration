@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import {notFound} from 'next/navigation';
-import {useMessages} from 'next-intl';
+import {NextIntlClientProvider, useMessages} from 'next-intl';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { Providers } from '@/components/providers';
@@ -44,9 +44,9 @@ export default function LocaleLayout({
           spaceGrotesk.variable
         )}
       >
-        <Providers locale={locale} messages={messages}>
-            {children}
-        </Providers>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <Providers>{children}</Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
