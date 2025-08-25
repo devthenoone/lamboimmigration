@@ -59,15 +59,15 @@ export default function Footer() {
             © {new Date().getFullYear()} GlobalRoam Migration Services. {t('copyright')}
           </p>
           <div className="flex gap-4 mt-4 sm:mt-0">
-            <Link href="#" className="text-muted-foreground hover:text-primary" aria-label="Twitter">
+            <a href="#" className="text-muted-foreground hover:text-primary" aria-label="Twitter">
               <Twitter className="h-5 w-5" />
-            </Link>
-             <Link href="#" className="text-muted-foreground hover:text-primary" aria-label="LinkedIn">
+            </a>
+             <a href="#" className="text-muted-foreground hover:text-primary" aria-label="LinkedIn">
               <Linkedin className="h-5 w-5" />
-            </Link>
-             <Link href="#" className="text-muted-foreground hover:text-primary" aria-label="Facebook">
+            </a>
+             <a href="#" className="text-muted-foreground hover:text-primary" aria-label="Facebook">
               <Facebook className="h-5 w-5" />
-            </Link>
+            </a>
           </div>
         </div>
       </div>
