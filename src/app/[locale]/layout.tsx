@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
-import {notFound} from 'next/navigation';
-import {NextIntlClientProvider, useMessages} from 'next-intl';
+import { notFound } from 'next/navigation';
+import { NextIntlClientProvider, useMessages } from 'next-intl';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { Providers } from '@/components/providers';
@@ -30,7 +30,7 @@ export default function LocaleLayout({
   children,
   params: { locale },
 }: Props) {
-   if (!locales.includes(locale)) {
+  if (!locales.includes(locale)) {
     notFound();
   }
   const messages = useMessages();
