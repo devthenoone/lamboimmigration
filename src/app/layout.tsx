@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { Providers } from '@/components/providers';
+import './globals.css';
 
 const inter = Inter({
   subsets: ['latin'],

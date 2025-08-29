@@ -7,61 +7,61 @@ const countries = [
   {
     name: 'Canada',
     description: 'Known for its welcoming immigration policies and high quality of life.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'Canada flag'
   },
   {
     name: 'Germany',
     description: 'A powerhouse of Europe with strong economic opportunities and a rich culture.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'Germany flag'
   },
   {
     name: 'Australia',
     description: 'Offers a sunny lifestyle, vibrant cities, and diverse job prospects.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'Australia flag'
   },
   {
     name: 'United States',
     description: 'A diverse nation with a wide range of opportunities in tech, arts, and business.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'USA flag'
   },
   {
     name: 'New Zealand',
     description: 'Breathtaking landscapes and a relaxed pace of life await you.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'New Zealand flag'
   },
   {
     name: 'Japan',
     description: 'A unique blend of ancient tradition and futuristic technology.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'Japan flag'
   },
    {
     name: 'Netherlands',
     description: 'A hub for innovation with a high quality of life and a vibrant international community.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'Netherlands flag'
   },
   {
     name: 'United Arab Emirates',
     description: 'A global business hub with a dynamic, tax-free environment and modern infrastructure.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'UAE flag'
   },
   {
     name: 'China',
     description: 'A rapidly growing economy with a rich history and diverse opportunities.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'China flag'
   },
   {
     name: 'India',
     description: 'A vibrant, fast-growing economy with a diverse culture and a large tech industry.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'India flag'
   },
 ];
@@ -84,7 +84,7 @@ export default function ExplorePage() {
                   src={country.imageUrl}
                   alt={`Flag of ${country.name}`}
                   data-ai-hint={country.aiHint}
-                  layout="fill"
+                  fill
                   objectFit="cover"
                 />
               </div>
