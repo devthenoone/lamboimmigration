@@ -9,33 +9,31 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, ChevronDown, Mountain } from 'lucide-react';
-import { Link, usePathname } from 'next-intl/navigation';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
-import LanguageSwitcher from './language-switcher';
-import { useTranslations } from 'next-intl';
 
 export default function Header() {
-  const t = useTranslations('Header');
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { href: '/', label: t('home') },
-    { href: '/explore', label: t('explore') },
-    { href: '/naturalization', label: t('citizenship') },
-    { href: '/resources', label: t('resources') },
-    { href: '/about', label: t('about') },
+    { href: '/', label: 'Home' },
+    { href: '/explore', label: 'Explore' },
+    { href: '/naturalization', label: 'Citizenship' },
+    { href: '/resources', label: 'Resources' },
+    { href: '/about', label: 'About Us' },
   ];
 
   const servicesLinks = [
-    { href: '/services', label: t('services.all') },
-    { href: '/pathfinder', label: t('services.pathfinder') },
-    { href: '/case-analyzer', label: t('services.analyzer') },
-    { href: '/resume-builder', label: t('services.resumeBuilder') },
-    { href: '/document-identifier', label: t('services.documentIdentifier') },
-    { href: '/translator', label: t('services.translator') },
-    { href: '/lawyer-locator', label: t('services.lawyerLocator') },
+    { href: '/services', label: 'All Services' },
+    { href: '/pathfinder', label: 'Visa Pathfinder' },
+    { href: '/case-analyzer', label: 'AI Case Analyzer' },
+    { href: '/resume-builder', label: 'AI Resume Builder' },
+    { href: '/document-identifier', label: 'AI Document Identifier' },
+    { href: '/translator', label: 'AI Translator' },
+    { href: '/lawyer-locator', label: 'AI Lawyer Locator' },
   ];
 
   return (
@@ -66,7 +64,7 @@ export default function Header() {
                 'gap-1 text-sm font-medium',
                  pathname.startsWith('/pathfinder') || pathname.startsWith('/case-analyzer') || pathname.startsWith('/resume-builder') || pathname.startsWith('/document-identifier') || pathname.startsWith('/translator') || pathname.startsWith('/lawyer-locator') || pathname.startsWith('/services') ? 'text-foreground' : 'text-muted-foreground'
               )}>
-                <span>{t('services.title')}</span>
+                <span>Services</span>
                 <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -81,12 +79,11 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
-          <LanguageSwitcher />
           <Button variant="ghost" asChild>
-            <Link href="/login">{t('signIn')}</Link>
+            <Link href="/login">Sign In</Link>
           </Button>
           <Button asChild>
-            <Link href="/signup">{t('signUp')}</Link>
+            <Link href="/signup">Sign Up</Link>
           </Button>
         </div>
 
@@ -118,7 +115,7 @@ export default function Header() {
                     {link.label}
                   </Link>
                 ))}
-                <p className='text-lg font-medium text-muted-foreground pt-4 border-t'>{t('services.title')}</p>
+                <p className='text-lg font-medium text-muted-foreground pt-4 border-t'>Services</p>
                 {servicesLinks.map((link) => (
                   <Link
                     key={link.href}
@@ -134,12 +131,11 @@ export default function Header() {
                 ))}
               </nav>
               <div className="mt-auto flex flex-col gap-4">
-                 <LanguageSwitcher />
                 <Button asChild>
-                  <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>{t('signIn')}</Link>
+                  <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>Sign In</Link>
                 </Button>
                 <Button asChild>
-                  <Link href="/signup" onClick={() => setIsMobileMenuOpen(false)}>{t('signUp')}</Link>
+                  <Link href="/signup" onClick={() => setIsMobileMenuOpen(false)}>Sign Up</Link>
                 </Button>
               </div>
             </div>
