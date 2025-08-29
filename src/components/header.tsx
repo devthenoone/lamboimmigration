@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -8,15 +9,20 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, ChevronDown, Mountain } from 'lucide-react';
+import { Menu, ChevronDown, Mountain, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
+import { useAuthState } from 'react-firebase-hooks/auth';
+import { auth } from '@/lib/firebase';
+import { signOut } from 'firebase/auth';
+import Wallet from './wallet';
 
 export default function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [user, loading] = useAuthState(auth);
 
   const navLinks = [
     { href: '/', label: 'Home' },
@@ -79,12 +85,23 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
-          <Button variant="ghost" asChild>
-            <Link href="/login">Sign In</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/signup">Sign Up</Link>
-          </Button>
+          {user ? (
+            <>
+              <Wallet />
+              <Button variant="ghost" size="icon" onClick={() => signOut(auth)}>
+                <LogOut />
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" asChild>
+                <Link href="/login">Sign In</Link>
+              </Button>
+              <Button asChild>
+                <Link href="/signup">Sign Up</Link>
+              </Button>
+            </>
+          )}
         </div>
 
         {/* Mobile Navigation */}
@@ -131,12 +148,18 @@ export default function Header() {
                 ))}
               </nav>
               <div className="mt-auto flex flex-col gap-4">
-                <Button asChild>
-                  <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>Sign In</Link>
-                </Button>
-                <Button asChild>
-                  <Link href="/signup" onClick={() => setIsMobileMenuOpen(false)}>Sign Up</Link>
-                </Button>
+                {user ? (
+                   <Button onClick={() => {signOut(auth); setIsMobileMenuOpen(false);}}>Sign Out</Button>
+                ): (
+                  <>
+                  <Button asChild>
+                    <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>Sign In</Link>
+                  </Button>
+                  <Button asChild>
+                    <Link href="/signup" onClick={() => setIsMobileMenuOpen(false)}>Sign Up</Link>
+                  </Button>
+                  </>
+                )}
               </div>
             </div>
           </SheetContent>
