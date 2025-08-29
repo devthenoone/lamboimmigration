@@ -7,7 +7,7 @@ const teamMembers = [
   {
     name: 'Dr. Amina Okoro',
     role: 'Founder & CEO',
-    bio: 'A former immigrant herself, Dr. Okoro founded Lambo Global Migration Services to simplify the complex journey for others.',
+    bio: 'A former immigrant herself, Dr. Okoro founded GlobalRoam Migration Services to simplify the complex journey for others.',
     imageUrl: 'https://picsum.photos/150/150',
     aiHint: 'professional woman ceo',
   },
