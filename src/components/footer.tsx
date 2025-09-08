@@ -1,5 +1,7 @@
+'use client';
+
 import { Mountain, Twitter, Linkedin, Facebook } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from 'next-intl/navigation';
 
 
 export default function Footer() {

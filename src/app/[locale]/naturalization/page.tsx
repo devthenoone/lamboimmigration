@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
+import { Link } from 'next-intl/navigation';
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 
