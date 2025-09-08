@@ -1,15 +1,29 @@
-import ResumeBuilderClient from '@/app/resume-builder/resume-builder-client';
+import type {NextConfig} from 'next';
 
-export default function ResumeBuilderPage() {
-  return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="mb-12 text-center">
-        <h1 className="font-headline text-4xl font-bold md:text-5xl">AI Resume Builder</h1>
-        <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">
-          Create a professional, world-class resume in minutes. Provide your details, and our AI will craft a polished document tailored for global opportunities.
-        </p>
-      </div>
-      <ResumeBuilderClient />
-    </div>
-  );
-}
+const nextConfig: NextConfig = {
+  /* config options here */
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'placehold.co',
+        port: '',
+        pathname: '/**',
+      },
+       {
+        protocol: 'https',
+        hostname: 'picsum.photos',
+        port: '',
+        pathname: '/**',
+      },
+    ],
+  },
+};
+
+export default nextConfig;

@@ -1,4 +1,4 @@
-import CaseAnalyzerClient from './case-analyzer-client';
+import CaseAnalyzerClient from '@/app/case-analyzer/case-analyzer-client';
 
 export default function CaseAnalyzerPage() {
   return (

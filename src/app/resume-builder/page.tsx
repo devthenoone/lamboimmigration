@@ -1,4 +1,4 @@
-import ResumeBuilderClient from './resume-builder-client';
+import ResumeBuilderClient from '@/app/resume-builder/resume-builder-client';
 
 export default function ResumeBuilderPage() {
   return (

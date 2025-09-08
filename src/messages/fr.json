@@ -1,22 +1,29 @@
-{
-  "Header": {
-    "home": "Accueil",
-    "explore": "Explorer",
-    "citizenship": "Citoyenneté",
-    "resources": "Ressources",
-    "about": "À propos de nous",
-    "services": {
-      "title": "Services",
-      "all": "Tous les services",
-      "pathfinder": "Chercheur de visa",
-      "analyzer": "Analyseur de cas IA",
-      "resume": "Constructeur de CV IA",
-      "document": "Identificateur de document IA",
-      "translator": "Traducteur IA",
-      "locator": "Localisateur d'avocat IA"
-    },
-    "signIn": "Se connecter",
-    "signUp": "S'inscrire",
-    "signOut": "Se déconnecter"
-  }
-}
+import type {NextConfig} from 'next';
+
+const nextConfig: NextConfig = {
+  /* config options here */
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'placehold.co',
+        port: '',
+        pathname: '/**',
+      },
+       {
+        protocol: 'https',
+        hostname: 'picsum.photos',
+        port: '',
+        pathname: '/**',
+      },
+    ],
+  },
+};
+
+export default nextConfig;
