@@ -75,10 +75,10 @@ export default function LandingPageContent() {
           </div>
           <div className="relative h-80 w-full">
             <Image
-              src="https://placehold.co/600x400.png"
+              src="https://picsum.photos/600/400"
               alt="Globe with travel icons"
               data-ai-hint="globe travel"
-              layout="fill"
+              fill
               objectFit="contain"
             />
           </div>
