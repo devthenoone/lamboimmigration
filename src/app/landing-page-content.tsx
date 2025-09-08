@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, FileCheck2, UserCheck, Search, Bot, FilePenLine } from 'lucide-react';
@@ -55,32 +56,30 @@ const howItWorksSteps = [
 export default function LandingPageContent() {
   return (
     <div className="flex flex-col">
-      <section className="w-full bg-white">
-        <div className="container mx-auto grid grid-cols-1 items-center gap-8 px-4 py-20 text-center md:grid-cols-2 md:text-left">
-          <div className="space-y-6">
-            <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+      <section className="relative w-full h-[60vh] flex items-center justify-center text-white">
+        <Image
+          src="https://picsum.photos/1920/1080"
+          alt="An airplane wing flying over clouds at sunset"
+          data-ai-hint="airplane journey"
+          fill
+          className="object-cover -z-10 brightness-50"
+        />
+        <div className="container mx-auto px-4 text-center">
+          <div className="max-w-3xl mx-auto">
+            <h1 className="font-headline text-4xl font-bold tracking-tight text-shadow md:text-5xl lg:text-6xl">
               Your Global Migration Journey Starts Here
             </h1>
-            <p className="text-lg text-muted-foreground md:text-xl">
+            <p className="mt-6 text-lg text-shadow-sm md:text-xl">
               GlobalRoam Migration Services is your trusted partner in navigating the complexities of immigration. Explore opportunities, get clear guidance, and connect with experts to achieve your dreams.
             </p>
-            <div className="flex flex-col gap-4 sm:flex-row sm:justify-center md:justify-start">
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
               <Button asChild size="lg" className="font-bold uppercase">
                 <Link href="/pathfinder">START YOUR JOURNEY</Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="font-bold uppercase">
+              <Button asChild size="lg" variant="secondary" className="font-bold uppercase">
                 <Link href="/explore">EXPLORE COUNTRIES</Link>
               </Button>
             </div>
-          </div>
-          <div className="relative h-80 w-full">
-            <Image
-              src="https://picsum.photos/600/400"
-              alt="Globe with travel icons"
-              data-ai-hint="globe travel"
-              fill
-              objectFit="contain"
-            />
           </div>
         </div>
       </section>
@@ -103,7 +102,7 @@ export default function LandingPageContent() {
                 <h3 className="font-headline text-xl font-bold">{step.title}</h3>
                 <p className="mt-2 text-muted-foreground">{step.description}</p>
                 <Button asChild variant="link" className="mt-2">
-                    <Link href={step.link}>Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                    <Link href={step.link as any}>Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
               </div>
             ))}
@@ -121,7 +120,7 @@ export default function LandingPageContent() {
           </div>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
             {services.map((service) => (
-              <Link href={service.link} key={service.title} className="block">
+              <Link href={service.link as any} key={service.title} className="block">
                 <Card className="h-full transform-gpu text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
                   <CardHeader className="items-center">
                     {service.icon}
