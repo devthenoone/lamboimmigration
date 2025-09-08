@@ -71,6 +71,14 @@ export const pathnames = {
   '/translator': {
     en: '/translator',
     fr: '/traducteur'
+  },
+  '/privacy': {
+    en: '/privacy',
+    fr: '/confidentialite'
+  },
+  '/terms': {
+    en: '/terms',
+    fr: '/conditions'
   }
 } as const;
  
