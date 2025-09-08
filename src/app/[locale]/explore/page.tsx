@@ -8,61 +8,61 @@ const countries = [
     name: 'Canada',
     description: 'Known for its welcoming immigration policies and high quality of life.',
     imageUrl: 'https://picsum.photos/600/400',
-    aiHint: 'Canada flag'
+    aiHint: 'Canada maple leaf'
   },
   {
     name: 'Germany',
     description: 'A powerhouse of Europe with strong economic opportunities and a rich culture.',
     imageUrl: 'https://picsum.photos/600/400',
-    aiHint: 'Germany flag'
+    aiHint: 'Germany brandenburg gate'
   },
   {
     name: 'Australia',
     description: 'Offers a sunny lifestyle, vibrant cities, and diverse job prospects.',
     imageUrl: 'https://picsum.photos/600/400',
-    aiHint: 'Australia flag'
+    aiHint: 'Australia sydney opera'
   },
   {
     name: 'United States',
     description: 'A diverse nation with a wide range of opportunities in tech, arts, and business.',
     imageUrl: 'https://picsum.photos/600/400',
-    aiHint: 'USA flag'
+    aiHint: 'USA liberty statue'
   },
   {
     name: 'New Zealand',
     description: 'Breathtaking landscapes and a relaxed pace of life await you.',
     imageUrl: 'https://picsum.photos/600/400',
-    aiHint: 'New Zealand flag'
+    aiHint: 'New Zealand landscape'
   },
   {
     name: 'Japan',
     description: 'A unique blend of ancient tradition and futuristic technology.',
     imageUrl: 'https://picsum.photos/600/400',
-    aiHint: 'Japan flag'
+    aiHint: 'Japan fuji mountain'
   },
    {
     name: 'Netherlands',
     description: 'A hub for innovation with a high quality of life and a vibrant international community.',
     imageUrl: 'https://picsum.photos/600/400',
-    aiHint: 'Netherlands flag'
+    aiHint: 'Netherlands windmills'
   },
   {
     name: 'United Arab Emirates',
     description: 'A global business hub with a dynamic, tax-free environment and modern infrastructure.',
     imageUrl: 'https://picsum.photos/600/400',
-    aiHint: 'UAE flag'
+    aiHint: 'UAE dubai skyline'
   },
   {
     name: 'China',
     description: 'A rapidly growing economy with a rich history and diverse opportunities.',
     imageUrl: 'https://picsum.photos/600/400',
-    aiHint: 'China flag'
+    aiHint: 'China great wall'
   },
   {
     name: 'India',
     description: 'A vibrant, fast-growing economy with a diverse culture and a large tech industry.',
     imageUrl: 'https://picsum.photos/600/400',
-    aiHint: 'India flag'
+    aiHint: 'India taj mahal'
   },
 ];
 
@@ -82,7 +82,7 @@ export default function ExplorePage() {
               <div className="relative h-56 w-full">
                 <Image
                   src={country.imageUrl}
-                  alt={`Flag of ${country.name}`}
+                  alt={`Symbol of ${country.name}`}
                   data-ai-hint={country.aiHint}
                   width={600}
                   height={400}
