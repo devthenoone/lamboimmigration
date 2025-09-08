@@ -1,29 +1,43 @@
-import type {NextConfig} from 'next';
-
-const nextConfig: NextConfig = {
-  /* config options here */
-  typescript: {
-    ignoreBuildErrors: true,
+{
+  "Header": {
+    "home": "Home",
+    "explore": "Explore",
+    "citizenship": "Citizenship",
+    "resources": "Resources",
+    "about": "About Us",
+    "services": {
+      "title": "Services",
+      "all": "All Services",
+      "pathfinder": "Visa Pathfinder",
+      "analyzer": "AI Case Analyzer",
+      "resume": "AI Resume Builder",
+      "document": "AI Document Identifier",
+      "translator": "AI Translator",
+      "locator": "AI Lawyer Locator"
+    },
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signOut": "Sign Out"
   },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'placehold.co',
-        port: '',
-        pathname: '/**',
-      },
-       {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**',
-      },
-    ],
-  },
-};
-
-export default nextConfig;
+  "Footer": {
+    "tagline": "Your trusted partner in navigating the complexities of global migration.",
+    "destinations": "Destinations",
+    "allDestinations": "All Destinations",
+    "canada": "Canada",
+    "germany": "Germany",
+    "australia": "Australia",
+    "services": "Services",
+    "allServices": "All Services",
+    "visaPathfinder": "Visa Pathfinder",
+    "caseAnalyzer": "Case Analyzer",
+    "lawyerLocator": "Lawyer Locator",
+    "company": "Company",
+    "aboutUs": "About Us",
+    "resources": "Resources",
+    "clientHub": "Client Hub",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "copyright": "© {year} GlobalRoam Migration Services. All rights reserved."
+  }
+}

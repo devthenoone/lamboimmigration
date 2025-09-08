@@ -10,36 +10,38 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, ChevronDown, Mountain, LogOut } from 'lucide-react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, Link } from '@/navigation';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '@/lib/firebase';
 import { signOut } from 'firebase/auth';
 import Wallet from './wallet';
+import { useTranslations } from 'next-intl';
+import LanguageSwitcher from './language-switcher';
 
 export default function Header() {
+  const t = useTranslations('Header');
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [user, loading] = useAuthState(auth);
 
   const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/explore', label: 'Explore' },
-    { href: '/naturalization', label: 'Citizenship' },
-    { href: '/resources', label: 'Resources' },
-    { href: '/about', label: 'About Us' },
+    { href: '/', label: t('home') },
+    { href: '/explore', label: t('explore') },
+    { href: '/naturalization', label: t('citizenship') },
+    { href: '/resources', label: t('resources') },
+    { href: '/about', label: t('about') },
   ];
 
   const servicesLinks = [
-    { href: '/services', label: 'All Services' },
-    { href: '/pathfinder', label: 'Visa Pathfinder' },
-    { href: '/case-analyzer', label: 'AI Case Analyzer' },
-    { href: '/resume-builder', label: 'AI Resume Builder' },
-    { href: '/document-identifier', label: 'AI Document Identifier' },
-    { href: '/translator', label: 'AI Translator' },
-    { href: '/lawyer-locator', label: 'AI Lawyer Locator' },
+    { href: '/services', label: t('services.all') },
+    { href: '/pathfinder', label: t('services.pathfinder') },
+    { href: '/case-analyzer', label: t('services.analyzer') },
+    { href: '/resume-builder', label: t('services.resume') },
+    { href: '/document-identifier', label: t('services.document') },
+    { href: '/translator', label: t('services.translator') },
+    { href: '/lawyer-locator', label: t('services.locator') },
   ];
 
   return (
@@ -70,7 +72,7 @@ export default function Header() {
                 'gap-1 text-sm font-medium',
                  pathname.startsWith('/pathfinder') || pathname.startsWith('/case-analyzer') || pathname.startsWith('/resume-builder') || pathname.startsWith('/document-identifier') || pathname.startsWith('/translator') || pathname.startsWith('/lawyer-locator') || pathname.startsWith('/services') ? 'text-foreground' : 'text-muted-foreground'
               )}>
-                <span>Services</span>
+                <span>{t('services.title')}</span>
                 <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -88,20 +90,21 @@ export default function Header() {
           {user ? (
             <>
               <Wallet />
-              <Button variant="ghost" size="icon" onClick={() => signOut(auth)}>
+              <Button variant="ghost" size="icon" onClick={() => signOut(auth)} aria-label={t('signOut')}>
                 <LogOut />
               </Button>
             </>
           ) : (
             <>
               <Button variant="ghost" asChild>
-                <Link href="/login">Sign In</Link>
+                <Link href="/login">{t('signIn')}</Link>
               </Button>
               <Button asChild>
-                <Link href="/signup">Sign Up</Link>
+                <Link href="/signup">{t('signUp')}</Link>
               </Button>
             </>
           )}
+          <LanguageSwitcher />
         </div>
 
         {/* Mobile Navigation */}
@@ -132,7 +135,7 @@ export default function Header() {
                     {link.label}
                   </Link>
                 ))}
-                <p className='text-lg font-medium text-muted-foreground pt-4 border-t'>Services</p>
+                <p className='text-lg font-medium text-muted-foreground pt-4 border-t'>{t('services.title')}</p>
                 {servicesLinks.map((link) => (
                   <Link
                     key={link.href}
@@ -149,17 +152,18 @@ export default function Header() {
               </nav>
               <div className="mt-auto flex flex-col gap-4">
                 {user ? (
-                   <Button onClick={() => {signOut(auth); setIsMobileMenuOpen(false);}}>Sign Out</Button>
+                   <Button onClick={() => {signOut(auth); setIsMobileMenuOpen(false);}}>{t('signOut')}</Button>
                 ): (
                   <>
                   <Button asChild>
-                    <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>Sign In</Link>
+                    <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>{t('signIn')}</Link>
                   </Button>
                   <Button asChild>
-                    <Link href="/signup" onClick={() => setIsMobileMenuOpen(false)}>Sign Up</Link>
+                    <Link href="/signup" onClick={() => setIsMobileMenuOpen(false)}>{t('signUp')}</Link>
                   </Button>
                   </>
                 )}
+                <LanguageSwitcher />
               </div>
             </div>
           </SheetContent>

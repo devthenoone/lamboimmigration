@@ -1,29 +1,57 @@
-import type {NextConfig} from 'next';
+import type { ReactNode } from 'react';
+import { Inter, Space_Grotesk } from 'next/font/google';
+import { cn } from '@/lib/utils';
+import { Providers } from '@/components/providers';
+import '../globals.css';
+import Header from '@/components/header';
+import Footer from '@/components/footer';
+import Chatbot from '@/components/chatbot';
+import { Toaster } from '@/components/ui/toaster';
+import {NextIntlClientProvider} from 'next-intl';
+import {getMessages} from 'next-intl/server';
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'placehold.co',
-        port: '',
-        pathname: '/**',
-      },
-       {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**',
-      },
-    ],
-  },
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+});
+
+type Props = {
+  children: ReactNode;
+  params: {locale: string};
 };
 
-export default nextConfig;
+export default async function LocaleLayout({
+  children,
+  params: {locale}
+}: Props) {
+  const messages = await getMessages();
+
+  return (
+    <html lang={locale} suppressHydrationWarning>
+      <body
+        className={cn(
+          'font-body bg-background text-foreground antialiased',
+          inter.variable,
+          spaceGrotesk.variable
+        )}
+      >
+        <NextIntlClientProvider messages={messages}>
+          <Providers>
+              <div className="flex min-h-screen flex-col">
+                <Header />
+                <main className="flex-1">{children}</main>
+                <Footer />
+                <Chatbot />
+                <Toaster />
+              </div>
+          </Providers>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

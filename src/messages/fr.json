@@ -1,29 +1,43 @@
-import type {NextConfig} from 'next';
-
-const nextConfig: NextConfig = {
-  /* config options here */
-  typescript: {
-    ignoreBuildErrors: true,
+{
+  "Header": {
+    "home": "Accueil",
+    "explore": "Explorer",
+    "citizenship": "Citoyenneté",
+    "resources": "Ressources",
+    "about": "À propos de nous",
+    "services": {
+      "title": "Services",
+      "all": "Tous les services",
+      "pathfinder": "Visa Pathfinder",
+      "analyzer": "Analyseur de cas IA",
+      "resume": "Créateur de CV IA",
+      "document": "Identificateur de documents IA",
+      "translator": "Traducteur IA",
+      "locator": "Localisateur d'avocats IA"
+    },
+    "signIn": "Se connecter",
+    "signUp": "S'inscrire",
+    "signOut": "Se déconnecter"
   },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'placehold.co',
-        port: '',
-        pathname: '/**',
-      },
-       {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**',
-      },
-    ],
-  },
-};
-
-export default nextConfig;
+  "Footer": {
+    "tagline": "Votre partenaire de confiance pour naviguer dans les complexités de la migration mondiale.",
+    "destinations": "Destinations",
+    "allDestinations": "Toutes les destinations",
+    "canada": "Canada",
+    "germany": "Allemagne",
+    "australia": "Australie",
+    "services": "Services",
+    "allServices": "Tous les services",
+    "visaPathfinder": "Visa Pathfinder",
+    "caseAnalyzer": "Analyseur de cas",
+    "lawyerLocator": "Localisateur d'avocats",
+    "company": "Entreprise",
+    "aboutUs": "À propos de nous",
+    "resources": "Ressources",
+    "clientHub": "Portail client",
+    "legal": "Légal",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "copyright": "© {year} GlobalRoam Migration Services. Tous droits réservés."
+  }
+}
