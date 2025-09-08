@@ -3,6 +3,10 @@ import { Inter, Space_Grotesk } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { Providers } from '@/components/providers';
 import './globals.css';
+import Header from '@/components/header';
+import Footer from '@/components/footer';
+import Chatbot from '@/components/chatbot';
+import { Toaster } from '@/components/ui/toaster';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -30,7 +34,15 @@ export default function RootLayout({
           spaceGrotesk.variable
         )}
       >
-        <Providers>{children}</Providers>
+        <Providers>
+            <div className="flex min-h-screen flex-col">
+              <Header />
+              <main className="flex-1">{children}</main>
+              <Footer />
+              <Chatbot />
+              <Toaster />
+            </div>
+        </Providers>
       </body>
     </html>
   );
