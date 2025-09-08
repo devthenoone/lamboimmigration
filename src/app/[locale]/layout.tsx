@@ -40,7 +40,7 @@ export default async function LocaleLayout({
           spaceGrotesk.variable
         )}
       >
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <Providers>
               <div className="flex min-h-screen flex-col">
                 <Header />
