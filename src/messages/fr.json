@@ -1,0 +1,22 @@
+{
+  "Header": {
+    "home": "Accueil",
+    "explore": "Explorer",
+    "citizenship": "Citoyenneté",
+    "resources": "Ressources",
+    "about": "À propos de nous",
+    "services": {
+      "title": "Services",
+      "all": "Tous les services",
+      "pathfinder": "Chercheur de visa",
+      "analyzer": "Analyseur de cas IA",
+      "resume": "Constructeur de CV IA",
+      "document": "Identificateur de document IA",
+      "translator": "Traducteur IA",
+      "locator": "Localisateur d'avocat IA"
+    },
+    "signIn": "Se connecter",
+    "signUp": "S'inscrire",
+    "signOut": "Se déconnecter"
+  }
+}

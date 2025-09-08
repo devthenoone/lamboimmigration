@@ -1,4 +1,4 @@
-import DocumentIdentifierClient from './document-identifier-client';
+import DocumentIdentifierClient from '@/app/document-identifier/document-identifier-client';
 
 export default function DocumentIdentifierPage() {
   return (

@@ -20,7 +20,7 @@ type Props = {
   params: { locale: string };
 };
 
-const locales = ['en', 'fr', 'es', 'ar'];
+const locales = ['en', 'fr'];
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

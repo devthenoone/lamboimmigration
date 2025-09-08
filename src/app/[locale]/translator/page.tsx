@@ -1,4 +1,4 @@
-import TranslatorClient from './translator-client';
+import TranslatorClient from '@/app/translator/translator-client';
 
 export default function TranslatorPage() {
   return (

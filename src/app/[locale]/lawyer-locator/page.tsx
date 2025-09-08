@@ -1,5 +1,4 @@
-// src/app/lawyer-locator/page.tsx
-import LawyerLocatorClient from './lawyer-locator-client';
+import LawyerLocatorClient from '@/app/lawyer-locator/lawyer-locator-client';
 
 export default function LawyerLocatorPage() {
   return (

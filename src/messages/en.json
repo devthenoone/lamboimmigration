@@ -1,0 +1,22 @@
+{
+  "Header": {
+    "home": "Home",
+    "explore": "Explore",
+    "citizenship": "Citizenship",
+    "resources": "Resources",
+    "about": "About Us",
+    "services": {
+      "title": "Services",
+      "all": "All Services",
+      "pathfinder": "Visa Pathfinder",
+      "analyzer": "AI Case Analyzer",
+      "resume": "AI Resume Builder",
+      "document": "AI Document Identifier",
+      "translator": "AI Translator",
+      "locator": "AI Lawyer Locator"
+    },
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signOut": "Sign Out"
+  }
+}

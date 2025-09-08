@@ -41,18 +41,6 @@ export default function LanguageSwitcher() {
         >
           Français
         </DropdownMenuItem>
-        <DropdownMenuItem
-          disabled={locale === 'es'}
-          onClick={() => handleLanguageChange('es')}
-        >
-          Español
-        </DropdownMenuItem>
-         <DropdownMenuItem
-          disabled={locale === 'ar'}
-          onClick={() => handleLanguageChange('ar')}
-        >
-          العربية
-        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

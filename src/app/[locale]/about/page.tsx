@@ -7,22 +7,22 @@ const teamMembers = [
   {
     name: 'Dr. Amina Okoro',
     role: 'Founder & CEO',
-    bio: 'A former immigrant herself, Dr. Okoro founded Lambo Global Migration Services to simplify the complex journey for others.',
-    imageUrl: 'https://placehold.co/150x150.png',
+    bio: 'A former immigrant herself, Dr. Okoro founded GlobalRoam Migration Services to simplify the complex journey for others.',
+    imageUrl: 'https://picsum.photos/150/150',
     aiHint: 'professional woman ceo',
   },
   {
     name: 'Ben Carter',
     role: 'Head of Technology',
     bio: 'Ben leads the development of our innovative tools that empower users with information.',
-    imageUrl: 'https://placehold.co/150x150.png',
+    imageUrl: 'https://picsum.photos/150/150',
     aiHint: 'man tech developer',
   },
   {
     name: 'Fatima Al-Jamil',
     role: 'Lead Immigration Counsel',
     bio: 'With 15+ years of experience, Fatima ensures our guidance is accurate and trustworthy.',
-    imageUrl: 'https://placehold.co/150x150.png',
+    imageUrl: 'https://picsum.photos/150/150',
     aiHint: 'woman lawyer professional',
   },
 ];
@@ -50,7 +50,7 @@ export default function AboutPage() {
     <div className="flex flex-col">
       <section className="w-full bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 py-20 text-center">
-          <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">About Lambo Global Migration Services</h1>
+          <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">About GlobalRoam Migration Services</h1>
           <p className="mt-4 max-w-3xl mx-auto text-lg text-primary-foreground/80">
             Building bridges of hope for global migrants. We are your trusted partner in navigating the complexities of immigration to build a better future.
           </p>
@@ -62,10 +62,10 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
              <div className="relative h-96 w-full rounded-lg overflow-hidden">
                 <Image
-                src="https://placehold.co/600x400.png"
+                src="https://picsum.photos/600/400"
                 alt="Diverse group of people smiling"
                 data-ai-hint="diverse people world"
-                layout="fill"
+                fill
                 objectFit="cover"
                 />
             </div>
