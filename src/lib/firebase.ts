@@ -17,4 +17,8 @@ const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const functions = getFunctions(app);
-export const call = (name: string) => httpsCallable(functions, name);
+
+export function call(name: string, data: any) {
+  const callable = httpsCallable(functions, name);
+  return callable(data);
+}
