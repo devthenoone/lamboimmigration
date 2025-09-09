@@ -8,7 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
 
 const FormSchema = z.object({
   name: z.string().describe('The official name of the form.'),

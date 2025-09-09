@@ -9,7 +9,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
 
 const ChatbotInputSchema = z.object({
   question: z.string().describe('The user\'s question about the website.'),
@@ -57,7 +57,7 @@ ${websiteStructure}
 Based on the user's question, tell them which page or tool would be most helpful for them and briefly explain why.
 For example, if the user asks "How do I know which visa is right for me?", you should recommend the "Pathfinder" tool.
 If they ask "I have a document but I don't know what it is", recommend the "Document AI" tool.
-If they ask "Where can I find lawyers in Germany?", recommend the "Lawyer Locator" tool.
+if they ask "Where can I find lawyers in Germany?", recommend the "Lawyer Locator" tool.
 If they ask "How can I become a US citizen?", point them to the "Path to Citizenship" section.
 `,
 });

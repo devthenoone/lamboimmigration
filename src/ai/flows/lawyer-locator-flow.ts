@@ -9,7 +9,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
 
 const LawyerSearchInputSchema = z.object({
   country: z.string().describe('The country the user is looking for a lawyer in.'),
