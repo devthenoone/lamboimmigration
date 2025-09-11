@@ -76,7 +76,7 @@ export default function LandingPageContent() {
           </div>
           <div className="relative h-80 w-full">
             <Image
-              src="/images/heroimm.jpg"
+              src="/images/heroimm.png"
               alt="Globe with travel icons"
               fill
               objectFit="contain"
