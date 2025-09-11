@@ -58,7 +58,7 @@ export default function LandingPageContent() {
     <div className="flex flex-col">
       <section className="relative w-full h-[60vh] flex items-center justify-center text-white">
         <Image
-          src="/images/hero.jpg"
+          src="/images/heroimm.jpg"
           alt="An airplane wing flying over clouds at sunset"
           fill
           className="object-cover -z-10 brightness-50"
