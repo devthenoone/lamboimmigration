@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -13,20 +14,17 @@ const countries = [
   {
     name: 'Germany',
     description: 'A powerhouse of Europe with strong economic opportunities and a rich culture.',
-    imageUrl: 'https://picsum.photos/600/400',
-    aiHint: 'Germany brandenburg gate'
+    imageUrl: '/images/germanyimm.png',
   },
   {
     name: 'Australia',
     description: 'Offers a sunny lifestyle, vibrant cities, and diverse job prospects.',
-    imageUrl: 'https://picsum.photos/600/400',
-    aiHint: 'Australia sydney opera'
+    imageUrl: '/images/ausimm.png',
   },
   {
     name: 'United States',
     description: 'A diverse nation with a wide range of opportunities in tech, arts, and business.',
-    imageUrl: 'https://picsum.photos/600/400',
-    aiHint: 'USA liberty statue'
+    imageUrl: '/images/usaimm.png',
   },
   {
     name: 'New Zealand',
