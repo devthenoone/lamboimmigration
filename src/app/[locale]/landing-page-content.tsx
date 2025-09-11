@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, FileCheck2, UserCheck, Search, Bot, FilePenLine } from 'lucide-react';
@@ -75,13 +76,10 @@ export default function LandingPageContent() {
           </div>
           <div className="relative h-80 w-full">
             <Image
-              src="https://picsum.photos/600/400"
+              src="/images/hero.jpg"
               alt="Globe with travel icons"
-              data-ai-hint="globe travel"
               fill
               objectFit="contain"
-              width={600}
-              height={400}
             />
           </div>
         </div>

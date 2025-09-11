@@ -58,9 +58,8 @@ export default function LandingPageContent() {
     <div className="flex flex-col">
       <section className="relative w-full h-[60vh] flex items-center justify-center text-white">
         <Image
-          src="https://picsum.photos/1920/1080"
+          src="/images/hero.jpg"
           alt="An airplane wing flying over clouds at sunset"
-          data-ai-hint="airplane journey"
           fill
           className="object-cover -z-10 brightness-50"
         />
