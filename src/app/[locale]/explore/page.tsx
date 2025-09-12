@@ -29,37 +29,37 @@ const countries = [
   {
     name: 'New Zealand',
     description: 'Breathtaking landscapes and a relaxed pace of life await you.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: '/images/newzelandimm.png',
     aiHint: 'New Zealand landscape'
   },
   {
     name: 'Japan',
     description: 'A unique blend of ancient tradition and futuristic technology.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: '/images/japanimm.png',
     aiHint: 'Japan fuji mountain'
   },
    {
     name: 'Netherlands',
     description: 'A hub for innovation with a high quality of life and a vibrant international community.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: '/images/netherlandimm.png',
     aiHint: 'Netherlands windmills'
   },
   {
     name: 'United Arab Emirates',
     description: 'A global business hub with a dynamic, tax-free environment and modern infrastructure.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: '/images/uaeimm.png',
     aiHint: 'UAE dubai skyline'
   },
   {
     name: 'China',
     description: 'A rapidly growing economy with a rich history and diverse opportunities.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: '/images/chinaimm.png',
     aiHint: 'China great wall'
   },
   {
     name: 'India',
     description: 'A vibrant, fast-growing economy with a diverse culture and a large tech industry.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: '/images/indiaimm.png',
     aiHint: 'India taj mahal'
   },
 ];
