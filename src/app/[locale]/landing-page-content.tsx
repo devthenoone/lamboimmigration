@@ -56,41 +56,37 @@ const howItWorksSteps = [
 export default function LandingPageContent() {
   return (
     <div className="flex flex-col">
-      <section className="relative w-full h-[60vh] flex items-center justify-center text-white">
+      <section className="relative w-full h-[50vh]">
         <Image
           src="/images/heroimm.png"
           alt="An airplane wing flying over clouds at sunset"
           fill
-          className="object-cover brightness-50"
+          className="object-cover"
         />
-        <div className="relative container mx-auto px-4 text-center">
-          <div className="max-w-3xl mx-auto">
-            <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-              Your Global Migration Journey Starts Here
-            </h1>
-            <p className="mt-6 text-lg md:text-xl">
-              GlobalRoam Migration Services is your trusted partner in navigating the complexities of immigration. Explore opportunities, get clear guidance, and connect with experts to achieve your dreams.
-            </p>
-          </div>
-        </div>
       </section>
       
-      <section className="w-full bg-background py-8">
+      <section className="w-full bg-muted py-12 md:py-16">
         <div className="container mx-auto px-4 text-center">
             <div className="max-w-3xl mx-auto">
-              <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-                <Button asChild size="lg" className="font-bold uppercase">
-                  <Link href="/pathfinder">START YOUR JOURNEY</Link>
-                </Button>
-                <Button asChild size="lg" variant="secondary" className="font-bold uppercase">
-                  <Link href="/explore">EXPLORE COUNTRIES</Link>
-                </Button>
-              </div>
+                 <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+                    Your Global Migration Journey Starts Here
+                </h1>
+                <p className="mt-6 text-lg md:text-xl text-muted-foreground">
+                    GlobalRoam Migration Services is your trusted partner in navigating the complexities of immigration. Explore opportunities, get clear guidance, and connect with experts to achieve your dreams.
+                </p>
+                <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
+                    <Button asChild size="lg" className="font-bold uppercase">
+                    <Link href="/pathfinder">START YOUR JOURNEY</Link>
+                    </Button>
+                    <Button asChild size="lg" variant="secondary" className="font-bold uppercase">
+                    <Link href="/explore">EXPLORE COUNTRIES</Link>
+                    </Button>
+                </div>
             </div>
         </div>
       </section>
 
-      <section className="w-full bg-muted py-16 md:py-24">
+      <section className="w-full bg-background py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <h2 className="font-headline text-3xl font-bold md:text-4xl">How It Works</h2>
