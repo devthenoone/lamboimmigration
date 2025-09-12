@@ -22,7 +22,7 @@ export default function SignupPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="font-headline text-3xl">Create an Account</CardTitle>
-          <CardDescription>Join GlobalRoam to start your journey.</CardDescription>
+          <CardDescription>Join Lambo Global Migration Services to start your journey.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">

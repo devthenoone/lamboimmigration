@@ -8,7 +8,7 @@ const teamMembers = [
   {
     name: 'Dr. Amina Okoro',
     role: 'Founder & CEO',
-    bio: 'A former immigrant herself, Dr. Okoro founded GlobalRoam Migration Services to simplify the complex journey for others.',
+    bio: 'A former immigrant herself, Dr. Okoro founded Lambo Global Migration Services to simplify the complex journey for others.',
     imageUrl: 'https://picsum.photos/150/150',
     aiHint: 'professional woman ceo',
   },
@@ -51,7 +51,7 @@ export default function AboutPage() {
     <div className="flex flex-col">
       <section className="w-full bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 py-20 text-center">
-          <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">About GlobalRoam Migration Services</h1>
+          <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">About Lambo Global Migration Services</h1>
           <p className="mt-4 max-w-3xl mx-auto text-lg text-primary-foreground/80">
             Building bridges of hope for global migrants. We are your trusted partner in navigating the complexities of immigration to build a better future.
           </p>

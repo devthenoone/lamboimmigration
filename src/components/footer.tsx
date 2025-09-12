@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="col-span-2 space-y-4 pr-8 md:col-span-1">
           <Link href="/" className="flex items-center gap-2 font-bold">
             <Mountain className="h-6 w-6 text-primary" />
-            <span className="font-headline text-xl font-bold text-primary">GlobalRoam</span>
+            <span className="font-headline text-xl font-bold text-primary">Lambo Global</span>
           </Link>
           <p className="text-sm text-muted-foreground">
             {t('tagline')}

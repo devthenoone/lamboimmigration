@@ -56,7 +56,7 @@ const howItWorksSteps = [
 export default function LandingPageContent() {
   return (
     <div className="flex flex-col">
-      <section className="relative w-full h-[50vh]">
+      <section className="relative w-full h-[60vh]">
         <Image
           src="/images/heroimm.png"
           alt="An airplane wing flying over clouds at sunset"
@@ -72,7 +72,7 @@ export default function LandingPageContent() {
                     Your Global Migration Journey Starts Here
                 </h1>
                 <p className="mt-6 text-lg md:text-xl text-muted-foreground">
-                    GlobalRoam Migration Services is your trusted partner in navigating the complexities of immigration. Explore opportunities, get clear guidance, and connect with experts to achieve your dreams.
+                    Lambo Global Migration Services is your trusted partner in navigating the complexities of immigration. Explore opportunities, get clear guidance, and connect with experts to achieve your dreams.
                 </p>
                 <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
                     <Button asChild size="lg" className="font-bold uppercase">
