@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, ChevronDown, Mountain, LogOut } from 'lucide-react';
+import { Menu, ChevronDown, LogOut } from 'lucide-react';
 import { usePathname, Link } from '@/navigation';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
@@ -19,6 +19,7 @@ import { signOut } from 'firebase/auth';
 import Wallet from './wallet';
 import { useTranslations } from 'next-intl';
 import LanguageSwitcher from './language-switcher';
+import Image from 'next/image';
 
 export default function Header() {
   const t = useTranslations('Header');
@@ -48,7 +49,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold">
-          <Mountain className="h-6 w-6 text-primary" />
+          <Image src="/logo.jpeg" alt="Lambo Global Migration Services Logo" width={32} height={32} className="h-8 w-8 rounded-md" />
           <span className="font-headline text-xl font-bold text-primary">Lambo Global</span>
         </Link>
 
@@ -118,7 +119,7 @@ export default function Header() {
           <SheetContent side="right">
             <div className="flex flex-col gap-6 p-6">
                <Link href="/" className="flex items-center gap-2 font-bold" onClick={() => setIsMobileMenuOpen(false)}>
-                <Mountain className="h-6 w-6 text-primary" />
+                 <Image src="/logo.jpeg" alt="Lambo Global Migration Services Logo" width={32} height={32} className="h-8 w-8 rounded-md" />
                 <span className="font-headline text-xl font-bold text-primary">Lambo Global</span>
               </Link>
               <nav className="flex flex-col gap-4">
