@@ -19,7 +19,6 @@ import { signOut } from 'firebase/auth';
 import Wallet from './wallet';
 import { useTranslations } from 'next-intl';
 import LanguageSwitcher from './language-switcher';
-import Image from 'next/image';
 
 export default function Header() {
   const t = useTranslations('Header');
@@ -49,7 +48,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold">
-          <Image src="/images/logo.jpeg" alt="Lambo Global Migration Services Logo" width={32} height={32} className="h-8 w-8 rounded-md" />
+          <img src="/images/logo.jpeg" alt="Lambo Global Migration Services Logo" className="h-8 w-8 rounded-md" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -118,7 +117,7 @@ export default function Header() {
           <SheetContent side="right">
             <div className="flex flex-col gap-6 p-6">
                <Link href="/" className="flex items-center gap-2 font-bold" onClick={() => setIsMobileMenuOpen(false)}>
-                 <Image src="/images/logo.jpeg" alt="Lambo Global Migration Services Logo" width={32} height={32} className="h-8 w-8 rounded-md" />
+                 <img src="/images/logo.jpeg" alt="Lambo Global Migration Services Logo" className="h-8 w-8 rounded-md" />
               </Link>
               <nav className="flex flex-col gap-4">
                 {navLinks.map((link) => (
