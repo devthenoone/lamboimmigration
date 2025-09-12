@@ -61,7 +61,7 @@ export default function LandingPageContent() {
           src="/images/heroimm.png"
           alt="An airplane wing flying over clouds at sunset"
           fill
-          className="object-cover"
+          className="object-contain"
         />
       </section>
       
