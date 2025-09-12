@@ -50,7 +50,6 @@ export default function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold">
           <Image src="/images/logo.jpeg" alt="Lambo Global Migration Services Logo" width={32} height={32} className="h-8 w-8 rounded-md" />
-          <span className="font-headline text-xl font-bold text-primary">Lambo Global</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -120,7 +119,6 @@ export default function Header() {
             <div className="flex flex-col gap-6 p-6">
                <Link href="/" className="flex items-center gap-2 font-bold" onClick={() => setIsMobileMenuOpen(false)}>
                  <Image src="/images/logo.jpeg" alt="Lambo Global Migration Services Logo" width={32} height={32} className="h-8 w-8 rounded-md" />
-                <span className="font-headline text-xl font-bold text-primary">Lambo Global</span>
               </Link>
               <nav className="flex flex-col gap-4">
                 {navLinks.map((link) => (
