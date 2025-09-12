@@ -56,22 +56,24 @@ const howItWorksSteps = [
 export default function LandingPageContent() {
   return (
     <div className="flex flex-col">
-      <section className="relative w-full h-[60vh] flex items-center justify-center text-white">
+      <section className="relative w-full h-screen">
         <Image
           src="/images/heroimm.png"
           alt="An airplane wing flying over clouds at sunset"
           fill
-          className="object-cover -z-10 brightness-75"
+          className="object-cover"
         />
-        <div className="container mx-auto px-4 text-center">
-          <div className="max-w-3xl mx-auto">
-            <div className="mt-24 flex flex-col gap-4 sm:flex-row sm:justify-center">
-              <Button asChild size="lg" className="font-bold uppercase">
-                <Link href="/pathfinder">START YOUR JOURNEY</Link>
-              </Button>
-              <Button asChild size="lg" variant="secondary" className="font-bold uppercase">
-                <Link href="/explore">EXPLORE COUNTRIES</Link>
-              </Button>
+        <div className="relative z-10 flex h-full items-end justify-center pb-24">
+          <div className="container mx-auto px-4 text-center">
+            <div className="max-w-3xl mx-auto">
+              <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
+                <Button asChild size="lg" className="font-bold uppercase">
+                  <Link href="/pathfinder">START YOUR JOURNEY</Link>
+                </Button>
+                <Button asChild size="lg" variant="secondary" className="font-bold uppercase">
+                  <Link href="/explore">EXPLORE COUNTRIES</Link>
+                </Button>
+              </div>
             </div>
           </div>
         </div>
