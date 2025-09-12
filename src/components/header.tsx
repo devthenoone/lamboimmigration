@@ -49,7 +49,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold">
-          <Image src="/logo.jpeg" alt="Lambo Global Migration Services Logo" width={32} height={32} className="h-8 w-8 rounded-md" />
+          <Image src="/images/logo.jpeg" alt="Lambo Global Migration Services Logo" width={32} height={32} className="h-8 w-8 rounded-md" />
           <span className="font-headline text-xl font-bold text-primary">Lambo Global</span>
         </Link>
 
@@ -119,7 +119,7 @@ export default function Header() {
           <SheetContent side="right">
             <div className="flex flex-col gap-6 p-6">
                <Link href="/" className="flex items-center gap-2 font-bold" onClick={() => setIsMobileMenuOpen(false)}>
-                 <Image src="/logo.jpeg" alt="Lambo Global Migration Services Logo" width={32} height={32} className="h-8 w-8 rounded-md" />
+                 <Image src="/images/logo.jpeg" alt="Lambo Global Migration Services Logo" width={32} height={32} className="h-8 w-8 rounded-md" />
                 <span className="font-headline text-xl font-bold text-primary">Lambo Global</span>
               </Link>
               <nav className="flex flex-col gap-4">
