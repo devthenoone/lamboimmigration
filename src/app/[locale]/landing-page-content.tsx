@@ -61,11 +61,11 @@ export default function LandingPageContent() {
           src="/images/heroimm.png"
           alt="An airplane wing flying over clouds at sunset"
           fill
-          className="object-cover -z-10 brightness-50"
+          className="object-cover -z-10 brightness-75"
         />
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-3xl mx-auto">
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
+            <div className="mt-24 flex flex-col gap-4 sm:flex-row sm:justify-center">
               <Button asChild size="lg" className="font-bold uppercase">
                 <Link href="/pathfinder">START YOUR JOURNEY</Link>
               </Button>
