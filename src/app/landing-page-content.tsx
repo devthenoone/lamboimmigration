@@ -56,13 +56,23 @@ const howItWorksSteps = [
 export default function LandingPageContent() {
   return (
     <div className="flex flex-col">
-      <section className="relative w-full h-screen">
+      <section className="relative w-full h-[60vh] flex items-center justify-center text-white">
         <Image
           src="/images/heroimm.png"
           alt="An airplane wing flying over clouds at sunset"
           fill
-          className="object-cover"
+          className="object-cover brightness-50"
         />
+        <div className="relative container mx-auto px-4 text-center">
+          <div className="max-w-3xl mx-auto">
+            <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+              Your Global Migration Journey Starts Here
+            </h1>
+            <p className="mt-6 text-lg md:text-xl">
+              GlobalRoam Migration Services is your trusted partner in navigating the complexities of immigration. Explore opportunities, get clear guidance, and connect with experts to achieve your dreams.
+            </p>
+          </div>
+        </div>
       </section>
       
       <section className="w-full bg-background py-8">
