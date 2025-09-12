@@ -9,6 +9,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {googleAI} from '@genkit-ai/googleai';
 import {z} from 'zod';
 
 const IdentifyUploadedDocumentInputSchema = z.object({
@@ -34,6 +35,7 @@ const prompt = ai.definePrompt({
   name: 'identifyUploadedDocumentPrompt',
   input: {schema: IdentifyUploadedDocumentInputSchema},
   output: {schema: IdentifyUploadedDocumentOutputSchema},
+  model: googleAI.model('gemini-1.5-flash-preview'),
   prompt: `You are an expert in immigration documentation.
 
 You will receive a document and must identify what type of document it is, and what it is used for in the immigration process.

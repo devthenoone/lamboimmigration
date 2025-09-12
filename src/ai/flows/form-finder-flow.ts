@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {googleAI} from '@genkit-ai/googleai';
 import {z} from 'zod';
 
 const FormSchema = z.object({
@@ -136,6 +137,7 @@ const prompt = ai.definePrompt({
   name: 'formFinderPrompt',
   input: {schema: FormFinderInputSchema},
   output: {schema: FormFinderOutputSchema},
+  model: googleAI.model('gemini-1.5-flash-preview'),
   tools: [formFinderTool],
   prompt: `You are an AI assistant for an immigration platform. Your task is to help users find the correct immigration forms based on their stated goal.
 

@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {googleAI} from '@genkit-ai/googleai';
 import {z} from 'zod';
 
 const ResumeBuilderInputSchema = z.object({
@@ -65,6 +66,7 @@ const prompt = ai.definePrompt({
   name: 'resumeBuilderPrompt',
   input: {schema: ResumeBuilderInputSchema},
   output: {schema: ResumeBuilderOutputSchema},
+  model: googleAI.model('gemini-1.5-flash-preview'),
   prompt: `You are a professional resume writer and career coach. Your task is to transform the user's provided information into a world-class resume that follows global standards for clarity, impact, and professionalism.
 
 **User's Raw Information:**
