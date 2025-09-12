@@ -56,31 +56,23 @@ const howItWorksSteps = [
 export default function LandingPageContent() {
   return (
     <div className="flex flex-col">
-      <section className="w-full bg-white">
-        <div className="container mx-auto grid grid-cols-1 items-center gap-8 px-4 py-20 text-center md:grid-cols-2 md:text-left">
-          <div className="space-y-6">
-            <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-              Your Global Migration Journey Starts Here
-            </h1>
-            <p className="text-lg text-muted-foreground md:text-xl">
-              GlobalRoam Migration Services is your trusted partner in navigating the complexities of immigration. Explore opportunities, get clear guidance, and connect with experts to achieve your dreams.
-            </p>
-            <div className="flex flex-col gap-4 sm:flex-row sm:justify-center md:justify-start">
+      <section className="relative w-full h-[60vh] flex items-center justify-center text-white">
+        <Image
+          src="/images/heroimm.png"
+          alt="An airplane wing flying over clouds at sunset"
+          fill
+          className="object-cover -z-10 brightness-50"
+        />
+        <div className="container mx-auto px-4 text-center">
+          <div className="max-w-3xl mx-auto">
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
               <Button asChild size="lg" className="font-bold uppercase">
                 <Link href="/pathfinder">START YOUR JOURNEY</Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="font-bold uppercase">
+              <Button asChild size="lg" variant="secondary" className="font-bold uppercase">
                 <Link href="/explore">EXPLORE COUNTRIES</Link>
               </Button>
             </div>
-          </div>
-          <div className="relative h-80 w-full">
-            <Image
-              src="/images/heroimm.png"
-              alt="Globe with travel icons"
-              fill
-              objectFit="contain"
-            />
           </div>
         </div>
       </section>

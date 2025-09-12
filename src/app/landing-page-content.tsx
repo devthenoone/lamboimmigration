@@ -65,12 +65,6 @@ export default function LandingPageContent() {
         />
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-3xl mx-auto">
-            <h1 className="font-headline text-4xl font-bold tracking-tight text-shadow md:text-5xl lg:text-6xl">
-              Your Global Migration Journey Starts Here
-            </h1>
-            <p className="mt-6 text-lg text-shadow-sm md:text-xl">
-              GlobalRoam Migration Services is your trusted partner in navigating the complexities of immigration. Explore opportunities, get clear guidance, and connect with experts to achieve your dreams.
-            </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
               <Button asChild size="lg" className="font-bold uppercase">
                 <Link href="/pathfinder">START YOUR JOURNEY</Link>
