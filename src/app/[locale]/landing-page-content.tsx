@@ -63,8 +63,10 @@ export default function LandingPageContent() {
           fill
           className="object-cover"
         />
-        <div className="relative z-10 flex h-full items-end justify-center pb-24">
-          <div className="container mx-auto px-4 text-center">
+      </section>
+      
+      <section className="w-full bg-background py-8">
+        <div className="container mx-auto px-4 text-center">
             <div className="max-w-3xl mx-auto">
               <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
                 <Button asChild size="lg" className="font-bold uppercase">
@@ -75,10 +77,9 @@ export default function LandingPageContent() {
                 </Button>
               </div>
             </div>
-          </div>
         </div>
       </section>
-      
+
       <section className="w-full bg-muted py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="mx-auto mb-12 max-w-2xl text-center">
