@@ -11,36 +11,48 @@ import { Loader2 } from 'lucide-react';
 import { useRouter } from '@/navigation';
 
 const plans = [
-  {
-    name: 'Free',
-    priceId: null,
-    price: '$0',
-    description: 'Get started with our basic tools.',
-    features: [
-      'Access to country guides',
-      'Basic AI Chatbot assistance',
-      'Explore visa options',
-    ],
-    cta: 'Current Plan',
-  },
-  {
-    name: 'Pro Plan',
-    // Replace with your actual Stripe Price ID for the monthly plan
-    priceId: 'price_1PgQcRRxS3M3B7F9j5R8fQ4Q', 
-    price: '$19',
-    priceSubtitle: '/month',
-    description: 'Unlock powerful AI tools and priority support.',
-    features: [
-      'Everything in Free, plus:',
-      'AI-powered Case Analyzer',
-      'AI Resume Builder',
-      'AI Document Identifier',
-      'AI Lawyer Locator',
-      'Unlimited Translations',
-      'Priority email support'
-    ],
-    cta: 'Upgrade to Pro',
-  },
+    {
+        name: 'Basic',
+        priceId: 'price_1PgR0GRxS3M3B7F9h9f9f9f9', // Replace with your actual Stripe Price ID
+        price: '$75 - $100',
+        priceSubtitle: '/one-time',
+        description: 'Assistance with a single immigration form and access to free resources.',
+        features: [
+            'Assistance with 1 immigration form (e.g., DS-160, N-400)',
+            'Access to free learning resources (guides, FAQs, blog)',
+            'Quick referral option if needed',
+        ],
+        cta: 'Get Basic',
+    },
+    {
+        name: 'Standard',
+        priceId: 'price_1PgR1ARxS3M3B7F9j5R8fQ4Q', // Replace with your actual Stripe Price ID
+        price: '$200 - $350',
+        priceSubtitle: '/per case',
+        description: 'Comprehensive support for multiple forms and document review.',
+        features: [
+            'Assistance with multiple forms (up to 3)',
+            'Document checklist to avoid missing requirements',
+            '1 document review & corrections',
+            'Referral to trusted immigration professionals',
+        ],
+        cta: 'Get Standard',
+    },
+    {
+        name: 'Premium',
+        priceId: 'price_1PgR2BRxS3M3B7F9k5R8fQ4Q', // Replace with your actual Stripe Price ID
+        price: '$500 - $700',
+        priceSubtitle: '/package',
+        description: 'End-to-end assistance with priority support and personalized referrals.',
+        features: [
+            'Full document preparation package (forms + organization)',
+            'Priority email/chat support',
+            'Access to premium educational toolkits',
+            'Personalized referral to an attorney or accredited agency',
+            'Follow-up support until case submission',
+        ],
+        cta: 'Get Premium',
+    },
 ];
 
 export default function PricingClient() {
@@ -61,7 +73,7 @@ export default function PricingClient() {
       const successUrl = `${window.location.origin}/dashboard?session_id={CHECKOUT_SESSION_ID}`;
       const cancelUrl = window.location.href;
       
-      const { data }: any = await call('createStripeCheckout', { priceId, successUrl, cancelUrl });
+      const { data }: any = await call('createStripeCheckout', { priceId, successUrl, cancelUrl, mode: 'payment' });
 
       if (data.url) {
         window.location.href = data.url;
@@ -71,8 +83,8 @@ export default function PricingClient() {
 
     } catch (error: any) {
       toast({
-        title: 'Subscription Failed',
-        description: error.message || 'There was an error setting up your subscription. Please try again.',
+        title: 'Purchase Failed',
+        description: error.message || 'There was an error setting up your purchase. Please try again.',
         variant: 'destructive',
       });
       setIsLoading(null);
@@ -80,9 +92,9 @@ export default function PricingClient() {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
       {plans.map((plan) => (
-        <Card key={plan.name} className={`flex flex-col ${plan.name === 'Pro Plan' ? 'border-primary shadow-lg' : ''}`}>
+        <Card key={plan.name} className={`flex flex-col ${plan.name === 'Premium' ? 'border-primary shadow-lg' : ''}`}>
           <CardHeader>
             <CardTitle className="font-headline text-3xl">{plan.name}</CardTitle>
             <CardDescription>{plan.description}</CardDescription>
@@ -95,7 +107,7 @@ export default function PricingClient() {
             <ul className="space-y-4">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex items-start">
-                  <Check className="h-5 w-5 text-green-500 mr-2 flex-shrink-0" />
+                  <Check className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-1" />
                   <span className="text-muted-foreground">{feature}</span>
                 </li>
               ))}
@@ -106,7 +118,7 @@ export default function PricingClient() {
               className="w-full"
               disabled={!plan.priceId || isLoading === plan.priceId}
               onClick={() => handleSubscribe(plan.priceId)}
-              variant={plan.name === 'Pro Plan' ? 'default' : 'outline'}
+              variant={plan.name === 'Premium' ? 'default' : 'outline'}
             >
               {isLoading === plan.priceId && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {plan.cta}

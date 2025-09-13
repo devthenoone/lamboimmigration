@@ -52,7 +52,7 @@ export const createStripeCheckout = functions.https.onCall(async (data, context)
         throw new functions.https.HttpsError('unauthenticated', 'You must be logged in to make a purchase.');
     }
 
-    const { priceId, successUrl, cancelUrl } = data;
+    const { priceId, successUrl, cancelUrl, mode = 'subscription' } = data; // default to subscription
     if (!priceId || !successUrl || !cancelUrl) {
         throw new functions.https.HttpsError('invalid-argument', 'priceId, successUrl, and cancelUrl are required.');
     }
@@ -73,7 +73,7 @@ export const createStripeCheckout = functions.https.onCall(async (data, context)
 
     const session = await stripe.checkout.sessions.create({
         payment_method_types: ['card'],
-        mode: 'subscription', // or 'payment' for one-time purchases
+        mode: mode,
         customer: stripeCustomerId,
         line_items: [{ price: priceId, quantity: 1 }],
         success_url: successUrl,
@@ -118,13 +118,22 @@ export const stripeWebhook = functions.https.onRequest(async (req, res) => {
             }, { merge: true });
             break;
         case 'checkout.session.completed':
-            // Handle one-time payments (e.g., credit packs) if applicable
+            // This handles both one-time payments and the first payment of a subscription
             const session = event.data.object as Stripe.Checkout.Session;
+            const uid_checkout = session.metadata!.firebaseUID;
+            const priceId_checkout = session.metadata!.priceId;
+
+            // Determine the plan/product purchased from the priceId
+            const purchased_price = await stripe.prices.retrieve(priceId_checkout);
+            const plan_nickname = purchased_price.nickname; // e.g., 'basic', 'standard', 'premium'
+
             if (session.mode === 'payment') {
-                const uid = session.metadata!.firebaseUID;
-                // Example: logic to add credits from a one-time purchase
-                // const creditsPurchased = ...;
-                // await db.collection('users').doc(uid).update({ credits: admin.firestore.FieldValue.increment(creditsPurchased) });
+                 await db.collection('users').doc(uid_checkout).set({
+                    plan: plan_nickname || 'paid',
+                    lastPayment: admin.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+            } else if (session.mode === 'subscription') {
+                 // This is handled by 'customer.subscription.created' but you can add logic here if needed
             }
             break;
         default:
