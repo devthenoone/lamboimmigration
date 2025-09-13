@@ -52,6 +52,10 @@ export const pathnames = {
     en: '/pathfinder',
     fr: '/orientation'
   },
+  '/pricing': {
+    en: '/pricing',
+    fr: '/tarifs'
+  },
   '/resources': {
     en: '/resources',
     fr: '/ressources'
