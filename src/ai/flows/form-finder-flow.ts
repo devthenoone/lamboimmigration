@@ -137,7 +137,7 @@ const prompt = ai.definePrompt({
   name: 'formFinderPrompt',
   input: {schema: FormFinderInputSchema},
   output: {schema: FormFinderOutputSchema},
-  model: googleAI.model('gemini-1.5-flash-preview'),
+  model: googleAI.model('gemini-1.5-flash'),
   tools: [formFinderTool],
   prompt: `You are an AI assistant for an immigration platform. Your task is to help users find the correct immigration forms based on their stated goal.
 

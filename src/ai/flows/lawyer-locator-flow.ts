@@ -108,7 +108,7 @@ const prompt = ai.definePrompt({
   name: 'lawyerLocatorPrompt',
   input: {schema: LawyerSearchInputSchema},
   output: {schema: LawyerSearchOutputSchema},
-  model: googleAI.model('gemini-1.5-flash-preview'),
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an AI immigration assistant for the Global Migration Gateway platform. Your task is to help users find trusted immigration lawyers.
 
 Use the directory below to suggest 3–5 lawyers or firms for the user's country of interest. Prioritize recommendations for lawyers who assist migrants from Africa and other global regions.

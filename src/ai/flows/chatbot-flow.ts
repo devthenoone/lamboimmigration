@@ -46,7 +46,7 @@ const prompt = ai.definePrompt({
   name: 'chatbotPrompt',
   input: {schema: ChatbotInputSchema},
   output: {schema: ChatbotOutputSchema},
-  model: googleAI.model('gemini-1.5-flash-preview'),
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are a friendly and helpful chatbot for the Lambo Global Migration Services website. Your job is to guide users to the correct page based on their questions.
 
 Keep your answers concise and clear. Refer to the website structure below to give accurate information. Do not make up pages that don't exist.

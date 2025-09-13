@@ -31,7 +31,7 @@ const prompt = ai.definePrompt({
   name: 'translatorPrompt',
   input: {schema: TranslateTextInputSchema},
   output: {schema: TranslateTextOutputSchema},
-  model: googleAI.model('gemini-1.5-flash-preview'),
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are a professional translator. Translate the following text from {{sourceLanguage}} into {{targetLanguage}}.
 
 Text to translate:

@@ -35,7 +35,7 @@ const prompt = ai.definePrompt({
   name: 'identifyUploadedDocumentPrompt',
   input: {schema: IdentifyUploadedDocumentInputSchema},
   output: {schema: IdentifyUploadedDocumentOutputSchema},
-  model: googleAI.model('gemini-1.5-flash-preview'),
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert in immigration documentation.
 
 You will receive a document and must identify what type of document it is, and what it is used for in the immigration process.

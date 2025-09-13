@@ -58,7 +58,7 @@ const prompt = ai.definePrompt({
   name: 'caseAnalyzerPrompt',
   input: {schema: CaseAnalysisInputSchema},
   output: {schema: CaseAnalysisOutputSchema},
-  model: googleAI.model('gemini-1.5-flash-preview'),
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert immigration paralegal. Your task is to analyze the following client profile and prepare a comprehensive summary for an immigration lawyer.
 
 The summary should be structured, clear, and highlight the most critical information for case assessment.
