@@ -20,7 +20,7 @@ import {
 export default function Wallet() {
   const [user] = useAuthState(auth);
   const [balance, setBalance] = useState<number | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState<string | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -34,12 +34,13 @@ export default function Wallet() {
     return () => unsub();
   }, [user]);
 
-  const buyPack = async (packId: string) => {
-    setLoading(true);
+  const buyPlan = async (priceId: string, planName: string) => {
+    setLoading(planName);
     try {
-      const { data }: any = await call('createCheckoutSession')({
-        packId,
-        successUrl: window.location.href,
+      const { data }: any = await call('createStripeCheckout')({
+        priceId,
+        mode: 'payment',
+        successUrl: window.location.origin + '/dashboard?purchase_success=true',
         cancelUrl: window.location.href,
       });
       window.location.href = data.url;
@@ -49,8 +50,7 @@ export default function Wallet() {
             description: e.message,
             variant: "destructive"
         })
-    } finally {
-      setLoading(false);
+        setLoading(null);
     }
   };
 
@@ -64,19 +64,19 @@ export default function Wallet() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end">
-        <DropdownMenuLabel>Buy Credits</DropdownMenuLabel>
+        <DropdownMenuLabel>Buy a Plan</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => buyPack('starter10')} disabled={loading}>
-          {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-          <span>Buy 10 credits</span>
+        <DropdownMenuItem onClick={() => buyPlan('price_1PgR0GRxS3M3B7F9h9f9f9f9', 'basic')} disabled={!!loading}>
+          {loading === 'basic' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+          <span>Buy Basic (10 credits)</span>
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => buyPack('standard50')} disabled={loading}>
-          {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-          <span>Buy 50 credits</span>
+        <DropdownMenuItem onClick={() => buyPlan('price_1PgR1ARxS3M3B7F9j5R8fQ4Q', 'standard')} disabled={!!loading}>
+          {loading === 'standard' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+          <span>Buy Standard (50 credits)</span>
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => buyPack('premium200')} disabled={loading}>
-          {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-          <span>Buy 200 credits</span>
+        <DropdownMenuItem onClick={() => buyPlan('price_1PgR2BRxS3M3B7F9k5R8fQ4Q', 'premium')} disabled={!!loading}>
+          {loading === 'premium' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+          <span>Buy Premium (200 credits)</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

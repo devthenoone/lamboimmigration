@@ -31,6 +31,7 @@ export default function Header() {
     { href: '/explore', label: t('explore') },
     { href: '/naturalization', label: t('citizenship') },
     { href: '/resources', label: t('resources') },
+    { href: '/pricing', label: t('pricing') },
     { href: '/about', label: t('about') },
   ];
 

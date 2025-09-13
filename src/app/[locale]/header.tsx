@@ -16,7 +16,7 @@ import { useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '@/lib/firebase';
 import { signOut } from 'firebase/auth';
-import Wallet from '../wallet';
+import Wallet from '@/components/wallet';
 import { useTranslations } from 'next-intl';
 import LanguageSwitcher from './language-switcher';
 

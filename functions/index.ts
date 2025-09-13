@@ -1,4 +1,4 @@
-// functions/index.ts
+>// functions/index.ts
 import * as functions from 'firebase-functions';
 import * as admin from 'firebase-admin';
 import Stripe from 'stripe';
@@ -87,6 +87,12 @@ export const createStripeCheckout = functions.https.onCall(async (data, context)
     return { sessionId: session.id, url: session.url };
 });
 
+const planCredits: Record<string, number> = {
+    basic: 10,
+    standard: 50,
+    premium: 200,
+};
+
 // 2b) Stripe Webhook to handle subscription changes and grant entitlements
 export const stripeWebhook = functions.https.onRequest(async (req, res) => {
     const sig = req.headers['stripe-signature'] as string;
@@ -127,11 +133,22 @@ export const stripeWebhook = functions.https.onRequest(async (req, res) => {
             const purchased_price = await stripe.prices.retrieve(priceId_checkout);
             const plan_nickname = purchased_price.nickname; // e.g., 'basic', 'standard', 'premium'
 
-            if (session.mode === 'payment') {
-                 await db.collection('users').doc(uid_checkout).set({
-                    plan: plan_nickname || 'paid',
-                    lastPayment: admin.firestore.FieldValue.serverTimestamp()
-                }, { merge: true });
+            if (session.mode === 'payment' && plan_nickname) {
+                const creditsToAdd = planCredits[plan_nickname.toLowerCase()] || 0;
+                 await db.runTransaction(async (transaction) => {
+                    const userRef = db.collection('users').doc(uid_checkout);
+                    const walletRef = userRef.collection('wallet').doc('wallet');
+                    const walletDoc = await transaction.get(walletRef);
+
+                    const currentBalance = walletDoc.exists ? walletDoc.data()!.balance : 0;
+                    const newBalance = currentBalance + creditsToAdd;
+
+                    transaction.set(walletRef, { balance: newBalance }, { merge: true });
+                    transaction.set(userRef, {
+                        plan: plan_nickname,
+                        lastPayment: admin.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                });
             } else if (session.mode === 'subscription') {
                  // This is handled by 'customer.subscription.created' but you can add logic here if needed
             }
@@ -143,18 +160,76 @@ export const stripeWebhook = functions.https.onRequest(async (req, res) => {
     res.json({ received: true });
 });
 
+// ===============================================================
+// 3. Credits & Feature Usage
+// ===============================================================
+
+const featureCosts: Record<string, number> = {
+    'case-analysis': 10,
+    'resume-build': 5,
+    'document-identify': 2,
+    'lawyer-locate': 1,
+    'form-find': 1,
+};
+
+export const useCredits = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('unauthenticated', 'User must be logged in.');
+  }
+
+  const { featureKey, opId } = data;
+  const uid = context.auth.uid;
+  const cost = featureCosts[featureKey];
+
+  if (typeof cost === 'undefined') {
+    throw new functions.https.HttpsError('invalid-argument', 'Invalid feature key.');
+  }
+  if (!opId) {
+    throw new functions.https.HttpsError('invalid-argument', 'Operation ID is required.');
+  }
+
+  const walletRef = db.collection('users').doc(uid).collection('wallet').doc('wallet');
+  const logRef = walletRef.collection('logs').doc(opId);
+
+  return db.runTransaction(async (transaction) => {
+    const logDoc = await transaction.get(logRef);
+    if (logDoc.exists) {
+      return { ok: true, message: 'Operation already processed.' };
+    }
+
+    const walletDoc = await transaction.get(walletRef);
+    const currentBalance = walletDoc.exists ? walletDoc.data()!.balance : 0;
+
+    if (currentBalance < cost) {
+      throw new functions.https.HttpsError('failed-precondition', 'Insufficient credits.');
+    }
+
+    const newBalance = currentBalance - cost;
+    transaction.set(walletRef, { balance: newBalance }, { merge: true });
+    transaction.set(logRef, {
+      featureKey,
+      cost,
+      timestamp: admin.firestore.FieldValue.serverTimestamp(),
+    });
+
+    return { ok: true, newBalance };
+  });
+});
+
+
 
 // ===============================================================
-// 3. User Management
+// 4. User Management
 // ===============================================================
 
-// 3a) Auth trigger to create user doc on signup
+// 4a) Auth trigger to create user doc on signup
 export const onUserCreate = functions.auth.user().onCreate(async (user) => {
   const { uid, email } = user;
-  await db.collection('users').doc(uid).set({
+  const userRef = db.collection('users').doc(uid);
+  await userRef.set({
     email,
     createdAt: admin.firestore.FieldValue.serverTimestamp(),
     plan: 'free', // Default plan
-    credits: 0,
   });
+  await userRef.collection('wallet').doc('wallet').set({ balance: 0 });
 });
