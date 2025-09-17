@@ -14,7 +14,9 @@ const stripe = new Stripe(functions.config().stripe.secret, { apiVersion: '2024-
 
 export const startSession = functions.https.onCall(async (data, context) => {
   if (!context.auth) {
-    throw new functions.https.HttpsError('unauthenticated', 'User must be logged in.');
+    // Silently exit if there's no authenticated user.
+    // This prevents crashes when called during logout or by unauthenticated users.
+    return { ok: false, error: 'Authentication required.' };
   }
   const uid = context.auth.uid;
   const ip = context.rawRequest.ip;
@@ -22,24 +24,18 @@ export const startSession = functions.https.onCall(async (data, context) => {
   const now = admin.firestore.Timestamp.now();
   const sid = uuidv4();
   
-  // Log session details for security auditing
-  await db.collection('users').doc(uid).collection('sessions').add({
-    sid,
-    ip,
-    userAgent,
-    createdAt: now,
-  });
-  
-  // NOTE: Single-session logic has been disabled as it was causing token invalidation issues
-  // with other cloud functions. The code below is preserved for reference.
-  /*
-  const user = await admin.auth().getUser(uid);
-  const currentClaims = user.customClaims || {};
-  // Set the active session ID and revoke other sessions
-  await db.collection('users').doc(uid).set({ activeSid: sid }, { merge: true });
-  await admin.auth().setCustomUserClaims(uid, { ...currentClaims, sid });
-  await admin.auth().revokeRefreshTokens(uid);
-  */
+  try {
+    // Log session details for security auditing
+    await db.collection('users').doc(uid).collection('sessions').add({
+      sid,
+      ip,
+      userAgent,
+      createdAt: now,
+    });
+  } catch (error) {
+    console.error(`Failed to log session for UID: ${uid}`, error);
+    // This is a non-critical error for the client, so we don't throw an HttpsError
+  }
 
   return { ok: true, sid };
 });
