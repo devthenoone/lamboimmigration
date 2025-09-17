@@ -1,4 +1,4 @@
-// src/app/[locale]/login/page.tsx
+
 'use client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -31,8 +31,12 @@ export default function LoginPage() {
   const handleSignIn = async () => {
     setIsLoading(true);
     try {
-      await signIn(email, password);
-      router.push('/dashboard');
+      const user = await signIn(email, password);
+      if (user) {
+        router.push('/dashboard');
+      } else {
+        throw new Error('Sign in failed. Please try again.');
+      }
     } catch (error: any) {
       toast({
         title: "Sign In Failed",
@@ -46,8 +50,12 @@ export default function LoginPage() {
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
     try {
-      await signInWithGoogle();
-      router.push('/dashboard');
+      const user = await signInWithGoogle();
+      if (user) {
+        router.push('/dashboard');
+      } else {
+        throw new Error('Sign in failed. Please try again.');
+      }
     } catch (error: any) {
       toast({
         title: "Sign In Failed",
