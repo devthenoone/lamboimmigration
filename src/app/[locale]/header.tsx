@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '@/lib/firebase';
-import { signOut } from 'firebase/auth';
+import { signOut } from '@/lib/auth';
 import Wallet from '@/components/wallet';
 import { useTranslations } from 'next-intl';
 import LanguageSwitcher from './language-switcher';
@@ -44,6 +44,11 @@ export default function Header() {
     { href: '/translator', label: t('services.translator') },
     { href: '/lawyer-locator', label: t('services.locator') },
   ];
+
+  const handleSignOut = async () => {
+    await signOut();
+    setIsMobileMenuOpen(false);
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -90,7 +95,7 @@ export default function Header() {
           {user ? (
             <>
               <Wallet />
-              <Button variant="ghost" size="icon" onClick={() => signOut(auth)} aria-label={t('signOut')}>
+              <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label={t('signOut')}>
                 <LogOut />
               </Button>
             </>
@@ -151,7 +156,7 @@ export default function Header() {
               </nav>
               <div className="mt-auto flex flex-col gap-4">
                 {user ? (
-                   <Button onClick={() => {signOut(auth); setIsMobileMenuOpen(false);}}>{t('signOut')}</Button>
+                   <Button onClick={handleSignOut}>{t('signOut')}</Button>
                 ): (
                   <>
                   <Button asChild>
