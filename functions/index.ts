@@ -20,12 +20,8 @@ export const startSession = functions.https.onCall(async (data, context) => {
   const ip = context.rawRequest.ip;
   const userAgent = context.rawRequest.headers['user-agent'] || '';
   const now = admin.firestore.Timestamp.now();
-
   const sid = uuidv4();
   
-  const user = await admin.auth().getUser(uid);
-  const currentClaims = user.customClaims || {};
-
   // Log session details for security auditing
   await db.collection('users').doc(uid).collection('sessions').add({
     sid,
@@ -33,11 +29,17 @@ export const startSession = functions.https.onCall(async (data, context) => {
     userAgent,
     createdAt: now,
   });
-
+  
+  // NOTE: Single-session logic has been disabled as it was causing token invalidation issues
+  // with other cloud functions. The code below is preserved for reference.
+  /*
+  const user = await admin.auth().getUser(uid);
+  const currentClaims = user.customClaims || {};
   // Set the active session ID and revoke other sessions
   await db.collection('users').doc(uid).set({ activeSid: sid }, { merge: true });
   await admin.auth().setCustomUserClaims(uid, { ...currentClaims, sid });
   await admin.auth().revokeRefreshTokens(uid);
+  */
 
   return { ok: true, sid };
 });
