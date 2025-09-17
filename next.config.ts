@@ -1,7 +1,7 @@
 import type {NextConfig} from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
-const withNextIntl = createNextIntlPlugin();
+const withNextIntl = createNextIntlPlugin('./i18n.ts');
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -26,6 +26,14 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
     ],
+  },
+  webpack: (config, {isServer}) => {
+    if (isServer) {
+      // Prevent bundling optional exporters/providers
+      config.resolve.alias['@opentelemetry/exporter-jaeger'] = false;
+      config.resolve.alias['@genkit-ai/firebase'] = false;
+    }
+    return config;
   },
 };
 
