@@ -53,47 +53,53 @@ export const createStripeCheckout = functions.https.onCall(async (data, context)
         throw new functions.https.HttpsError('unauthenticated', 'You must be logged in to make a purchase.');
     }
 
-    const { priceId, successUrl, cancelUrl, mode = 'subscription' } = data; // default to subscription
+    const { priceId, successUrl, cancelUrl, mode = 'payment' } = data; // default to one-time payment
     if (!priceId || !successUrl || !cancelUrl) {
         throw new functions.https.HttpsError('invalid-argument', 'priceId, successUrl, and cancelUrl are required.');
     }
 
     const uid = context.auth.uid;
-    const user = await admin.auth().getUser(uid);
-    let stripeCustomerId = user.customClaims?.stripeCustomerId;
 
-    // Create a new Stripe customer if one doesn't exist
-    if (!stripeCustomerId) {
-        const customer = await stripe.customers.create({
-            email: user.email,
-            metadata: { firebaseUID: uid },
+    try {
+        const user = await admin.auth().getUser(uid);
+        let stripeCustomerId = user.customClaims?.stripeCustomerId;
+
+        // Create a new Stripe customer if one doesn't exist
+        if (!stripeCustomerId) {
+            const customer = await stripe.customers.create({
+                email: user.email,
+                metadata: { firebaseUID: uid },
+            });
+            stripeCustomerId = customer.id;
+            // Merge the new stripeCustomerId with existing claims
+            const existingClaims = user.customClaims || {};
+            await admin.auth().setCustomUserClaims(uid, { ...existingClaims, stripeCustomerId });
+        }
+
+        const session = await stripe.checkout.sessions.create({
+            payment_method_types: ['card'],
+            mode: mode,
+            customer: stripeCustomerId,
+            line_items: [{ price: priceId, quantity: 1 }],
+            success_url: successUrl,
+            cancel_url: cancelUrl,
+            metadata: {
+                firebaseUID: uid,
+                priceId: priceId,
+            },
         });
-        stripeCustomerId = customer.id;
-        // Merge the new stripeCustomerId with existing claims
-        const existingClaims = user.customClaims || {};
-        await admin.auth().setCustomUserClaims(uid, { ...existingClaims, stripeCustomerId });
+
+        return { sessionId: session.id, url: session.url };
+    } catch (error: any) {
+        console.error(`Error creating Stripe checkout for UID: ${uid}`, error);
+        throw new functions.https.HttpsError('internal', 'Could not create Stripe checkout session.', error.message);
     }
-
-    const session = await stripe.checkout.sessions.create({
-        payment_method_types: ['card'],
-        mode: mode,
-        customer: stripeCustomerId,
-        line_items: [{ price: priceId, quantity: 1 }],
-        success_url: successUrl,
-        cancel_url: cancelUrl,
-        metadata: {
-            firebaseUID: uid,
-            priceId: priceId,
-        },
-    });
-
-    return { sessionId: session.id, url: session.url };
 });
 
 const planCredits: Record<string, number> = {
-    basic: 10,
-    standard: 50,
-    premium: 200,
+    'basic': 10,
+    'standard': 50,
+    'premium': 200,
 };
 
 // 2b) Stripe Webhook to handle subscription changes and grant entitlements
