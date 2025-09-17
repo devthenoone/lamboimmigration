@@ -36,7 +36,7 @@ export default function LoginPage() {
       if (user) {
         router.push('/dashboard');
       } else {
-        throw new Error('Sign in failed. Please try again.');
+        throw new Error('Sign in failed. Please check your credentials.');
       }
     } catch (error: any) {
       toast({
@@ -56,7 +56,7 @@ export default function LoginPage() {
       if (user) {
         router.push('/dashboard');
       } else {
-        throw new Error('Sign in failed. Please try again.');
+        throw new Error('Google sign in failed. Please try again.');
       }
     } catch (error: any) {
       toast({
