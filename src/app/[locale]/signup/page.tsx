@@ -1,3 +1,4 @@
+
 'use client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,12 +25,13 @@ export default function SignupPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const [isEmailLoading, setIsEmailLoading] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
 
   const handleSignUp = async () => {
-    setIsLoading(true);
+    setIsEmailLoading(true);
     try {
       await signUp(email, password);
       router.push('/dashboard');
@@ -39,12 +41,13 @@ export default function SignupPage() {
         description: error.message,
         variant: "destructive",
       });
-      setIsLoading(false);
+    } finally {
+      setIsEmailLoading(false);
     }
   };
 
   const handleGoogleSignIn = async () => {
-    setIsLoading(true);
+    setIsGoogleLoading(true);
     try {
       await signInWithGoogle();
       router.push('/dashboard');
@@ -54,7 +57,8 @@ export default function SignupPage() {
         description: error.message,
         variant: "destructive",
       });
-      setIsLoading(false);
+    } finally {
+      setIsGoogleLoading(false);
     }
   };
 
@@ -80,12 +84,12 @@ export default function SignupPage() {
           </div>
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
-          <Button className="w-full" onClick={handleSignUp} disabled={isLoading}>
-            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          <Button className="w-full" onClick={handleSignUp} disabled={isEmailLoading || isGoogleLoading}>
+            {isEmailLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Create Account
           </Button>
-          <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading}>
-             {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
+          <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isEmailLoading || isGoogleLoading}>
+             {isGoogleLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
             <span className="ml-2">Sign up with Google</span>
           </Button>
           <p className="text-center text-sm text-muted-foreground">

@@ -24,12 +24,13 @@ function GoogleIcon() {
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const [isEmailLoading, setIsEmailLoading] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
 
   const handleSignIn = async () => {
-    setIsLoading(true);
+    setIsEmailLoading(true);
     try {
       const user = await signIn(email, password);
       if (user) {
@@ -43,12 +44,13 @@ export default function LoginPage() {
         description: error.message,
         variant: "destructive",
       });
-      setIsLoading(false);
+    } finally {
+      setIsEmailLoading(false);
     }
   };
 
   const handleGoogleSignIn = async () => {
-    setIsLoading(true);
+    setIsGoogleLoading(true);
     try {
       const user = await signInWithGoogle();
       if (user) {
@@ -62,7 +64,8 @@ export default function LoginPage() {
         description: error.message,
         variant: "destructive",
       });
-      setIsLoading(false);
+    } finally {
+      setIsGoogleLoading(false);
     }
   };
 
@@ -89,12 +92,12 @@ export default function LoginPage() {
           </div>
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
-          <Button className="w-full" onClick={handleSignIn} disabled={isLoading}>
-            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          <Button className="w-full" onClick={handleSignIn} disabled={isEmailLoading || isGoogleLoading}>
+            {isEmailLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Sign In
           </Button>
-          <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading}>
-            {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
+          <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isEmailLoading || isGoogleLoading}>
+            {isGoogleLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
             <span className="ml-2">Sign in with Google</span>
           </Button>
           <p className="text-center text-sm text-muted-foreground">
