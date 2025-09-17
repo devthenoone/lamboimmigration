@@ -53,7 +53,7 @@ export const createStripeCheckout = functions.https.onCall(async (data, context)
         throw new functions.https.HttpsError('unauthenticated', 'You must be logged in to make a purchase.');
     }
 
-    const { priceId, successUrl, cancelUrl, mode = 'payment' } = data; // default to one-time payment
+    const { priceId, successUrl, cancelUrl, mode = 'payment' } = data;
     if (!priceId || !successUrl || !cancelUrl) {
         throw new functions.https.HttpsError('invalid-argument', 'priceId, successUrl, and cancelUrl are required.');
     }
@@ -64,18 +64,18 @@ export const createStripeCheckout = functions.https.onCall(async (data, context)
         const user = await admin.auth().getUser(uid);
         let stripeCustomerId = user.customClaims?.stripeCustomerId;
 
-        // Create a new Stripe customer if one doesn't exist
+        // Get or create a Stripe customer
         if (!stripeCustomerId) {
             const customer = await stripe.customers.create({
                 email: user.email,
                 metadata: { firebaseUID: uid },
             });
             stripeCustomerId = customer.id;
-            // Merge the new stripeCustomerId with existing claims
             const existingClaims = user.customClaims || {};
             await admin.auth().setCustomUserClaims(uid, { ...existingClaims, stripeCustomerId });
         }
 
+        // Create the checkout session
         const session = await stripe.checkout.sessions.create({
             payment_method_types: ['card'],
             mode: mode,
