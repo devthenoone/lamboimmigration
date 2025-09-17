@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, ChevronDown, LogOut } from 'lucide-react';
-import { usePathname, Link } from '@/navigation';
+import { usePathname, Link, useRouter } from '@/navigation';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
@@ -23,6 +23,7 @@ import LanguageSwitcher from './language-switcher';
 export default function Header() {
   const t = useTranslations('Header');
   const pathname = usePathname();
+  const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [user, loading] = useAuthState(auth);
 
@@ -48,6 +49,7 @@ export default function Header() {
   const handleSignOut = async () => {
     await signOut();
     setIsMobileMenuOpen(false);
+    router.push('/login');
   }
 
   return (
