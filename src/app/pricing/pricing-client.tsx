@@ -13,7 +13,7 @@ import { useRouter } from '@/navigation';
 const plans = [
     {
         name: 'Basic',
-        priceId: 'price_1PgR0GRxS3M3B7F9h9f9f9f9', // Replace with your actual Stripe Price ID
+        priceId: 'price_1PgR0GRxS3M3B7F9h9f9f9f9', // Replace with your actual Stripe Price ID for Basic
         price: '$75 - $100',
         priceSubtitle: '/one-time',
         description: 'Assistance with a single immigration form and access to free resources.',
@@ -26,7 +26,7 @@ const plans = [
     },
     {
         name: 'Standard',
-        priceId: 'price_1PgR1ARxS3M3B7F9j5R8fQ4Q', // Replace with your actual Stripe Price ID
+        priceId: 'price_1PgR1ARxS3M3B7F9j5R8fQ4Q', // Replace with your actual Stripe Price ID for Standard
         price: '$200 - $350',
         priceSubtitle: '/per case',
         description: 'Comprehensive support for multiple forms and document review.',
@@ -40,7 +40,7 @@ const plans = [
     },
     {
         name: 'Premium',
-        priceId: 'price_1PgR2BRxS3M3B7F9k5R8fQ4Q', // Replace with your actual Stripe Price ID
+        priceId: 'price_1PgR2BRxS3M3B7F9k5R8fQ4Q', // Replace with your actual Stripe Price ID for Premium
         price: '$500 - $700',
         priceSubtitle: '/package',
         description: 'End-to-end assistance with priority support and personalized referrals.',

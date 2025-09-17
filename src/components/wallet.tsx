@@ -64,7 +64,7 @@ export default function Wallet() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end">
-        <DropdownMenuLabel>Buy a Plan</DropdownMenuLabel>
+        <DropdownMenuLabel>Buy Credits</DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => buyPlan('price_1PgR0GRxS3M3B7F9h9f9f9f9', 'basic')} disabled={!!loading}>
           {loading === 'basic' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
