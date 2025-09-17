@@ -15,18 +15,25 @@ import { auth, call } from './firebase';
 
 // Wrapper for startSession Cloud Function
 async function startSession(): Promise<void> {
-  await call('startSession', {});
-  // Force refresh the token to get the new session claim
-  const user = auth.currentUser;
-  if (user) {
-    await user.getIdToken(true);
+  try {
+    await call('startSession', {});
+    // Force refresh the token to get the new session claim
+    const user = auth.currentUser;
+    if (user) {
+      await user.getIdToken(true);
+    }
+  } catch (error) {
+    console.error("Error starting session:", error);
+    // This is a non-critical error, so we don't rethrow it.
+    // The user is logged in, even if the single-session logic fails.
   }
 }
 
 // Sign in with email and password
 export async function signIn(email: string, password: string): Promise<User> {
   const userCredential = await signInWithEmailAndPassword(auth, email, password);
-  await startSession();
+  // Start session in the background, don't wait for it
+  startSession(); 
   return userCredential.user;
 }
 
@@ -34,7 +41,8 @@ export async function signIn(email: string, password: string): Promise<User> {
 export async function signInWithGoogle(): Promise<User> {
   const provider = new GoogleAuthProvider();
   const result = await signInWithPopup(auth, provider);
-  await startSession();
+  // Start session in the background, don't wait for it
+  startSession(); 
   return result.user;
 }
 
@@ -45,7 +53,8 @@ export async function signUp(email: string, password: string): Promise<User> {
     email,
     password
   );
-  // startSession will be called on first sign-in, not immediately on sign-up
+  // On sign-up, the onUserCreate trigger handles initial setup.
+  // A session will be started on their first sign-in.
   return userCredential.user;
 }
 
