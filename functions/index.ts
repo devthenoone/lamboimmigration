@@ -22,11 +22,12 @@ export const startSession = functions.https.onCall(async (data, context) => {
   const now = admin.firestore.Timestamp.now();
 
   const sid = uuidv4();
-
-  const userRef = db.collection('users').doc(uid);
+  
+  const user = await admin.auth().getUser(uid);
+  const currentClaims = user.customClaims || {};
 
   // Log session details for security auditing
-  await userRef.collection('sessions').add({
+  await db.collection('users').doc(uid).collection('sessions').add({
     sid,
     ip,
     userAgent,
@@ -34,8 +35,8 @@ export const startSession = functions.https.onCall(async (data, context) => {
   });
 
   // Set the active session ID and revoke other sessions
-  await userRef.set({ activeSid: sid }, { merge: true });
-  await admin.auth().setCustomUserClaims(uid, { sid });
+  await db.collection('users').doc(uid).set({ activeSid: sid }, { merge: true });
+  await admin.auth().setCustomUserClaims(uid, { ...currentClaims, sid });
   await admin.auth().revokeRefreshTokens(uid);
 
   return { ok: true, sid };
@@ -68,7 +69,9 @@ export const createStripeCheckout = functions.https.onCall(async (data, context)
             metadata: { firebaseUID: uid },
         });
         stripeCustomerId = customer.id;
-        await admin.auth().setCustomUserClaims(uid, { ...user.customClaims, stripeCustomerId });
+        // Merge the new stripeCustomerId with existing claims
+        const existingClaims = user.customClaims || {};
+        await admin.auth().setCustomUserClaims(uid, { ...existingClaims, stripeCustomerId });
     }
 
     const session = await stripe.checkout.sessions.create({
@@ -114,14 +117,20 @@ export const stripeWebhook = functions.https.onRequest(async (req, res) => {
         case 'customer.subscription.deleted':
             const subscription = event.data.object as Stripe.Subscription;
             const uid = subscription.metadata.firebaseUID;
-            const priceId = subscription.items.data[0].price.id;
-            const plan = (await stripe.prices.retrieve(priceId)).nickname; // e.g., 'pro' or 'basic'
+            // Check if items and price exist before accessing them
+            if (subscription.items && subscription.items.data.length > 0) {
+                const priceId = subscription.items.data[0].price.id;
+                const price = await stripe.prices.retrieve(priceId);
+                const plan = price.nickname; // e.g., 'pro' or 'basic'
 
-            await db.collection('users').doc(uid).set({
-                stripeCustomerId: subscription.customer,
-                plan,
-                subscriptionStatus: subscription.status,
-            }, { merge: true });
+                await db.collection('users').doc(uid).set({
+                    stripeCustomerId: subscription.customer,
+                    plan: plan,
+                    subscriptionStatus: subscription.status,
+                }, { merge: true });
+            } else {
+                 console.log(`Subscription ${subscription.id} has no items.`);
+            }
             break;
         case 'checkout.session.completed':
             // This handles both one-time payments and the first payment of a subscription
@@ -129,26 +138,33 @@ export const stripeWebhook = functions.https.onRequest(async (req, res) => {
             const uid_checkout = session.metadata!.firebaseUID;
             const priceId_checkout = session.metadata!.priceId;
 
+            if (!uid_checkout || !priceId_checkout) {
+                console.error("Missing firebaseUID or priceId in checkout session metadata.");
+                break;
+            }
+
             // Determine the plan/product purchased from the priceId
             const purchased_price = await stripe.prices.retrieve(priceId_checkout);
             const plan_nickname = purchased_price.nickname; // e.g., 'basic', 'standard', 'premium'
 
             if (session.mode === 'payment' && plan_nickname) {
                 const creditsToAdd = planCredits[plan_nickname.toLowerCase()] || 0;
-                 await db.runTransaction(async (transaction) => {
-                    const userRef = db.collection('users').doc(uid_checkout);
-                    const walletRef = userRef.collection('wallet').doc('wallet');
-                    const walletDoc = await transaction.get(walletRef);
+                if (creditsToAdd > 0) {
+                    await db.runTransaction(async (transaction) => {
+                        const userRef = db.collection('users').doc(uid_checkout);
+                        const walletRef = userRef.collection('wallet').doc('wallet');
+                        const walletDoc = await transaction.get(walletRef);
 
-                    const currentBalance = walletDoc.exists ? walletDoc.data()!.balance : 0;
-                    const newBalance = currentBalance + creditsToAdd;
+                        const currentBalance = walletDoc.exists && walletDoc.data()!.balance ? walletDoc.data()!.balance : 0;
+                        const newBalance = currentBalance + creditsToAdd;
 
-                    transaction.set(walletRef, { balance: newBalance }, { merge: true });
-                    transaction.set(userRef, {
-                        plan: plan_nickname,
-                        lastPayment: admin.firestore.FieldValue.serverTimestamp()
-                    }, { merge: true });
-                });
+                        transaction.set(walletRef, { balance: newBalance }, { merge: true });
+                        transaction.set(userRef, {
+                            plan: plan_nickname,
+                            lastPayment: admin.firestore.FieldValue.serverTimestamp()
+                        }, { merge: true });
+                    });
+                }
             } else if (session.mode === 'subscription') {
                  // This is handled by 'customer.subscription.created' but you can add logic here if needed
             }
@@ -198,7 +214,8 @@ export const useCredits = functions.https.onCall(async (data, context) => {
     }
 
     const walletDoc = await transaction.get(walletRef);
-    const currentBalance = walletDoc.exists ? walletDoc.data()!.balance : 0;
+    // Ensure wallet exists and has a balance, otherwise default to 0
+    const currentBalance = walletDoc.exists && walletDoc.data()!.balance ? walletDoc.data()!.balance : 0;
 
     if (currentBalance < cost) {
       throw new functions.https.HttpsError('failed-precondition', 'Insufficient credits.');
@@ -226,10 +243,14 @@ export const useCredits = functions.https.onCall(async (data, context) => {
 export const onUserCreate = functions.auth.user().onCreate(async (user) => {
   const { uid, email } = user;
   const userRef = db.collection('users').doc(uid);
+  
+  // Set default user properties
   await userRef.set({
     email,
     createdAt: admin.firestore.FieldValue.serverTimestamp(),
     plan: 'free', // Default plan
-  });
-  await userRef.collection('wallet').doc('wallet').set({ balance: 0 });
+  }, { merge: true });
+
+  // Initialize wallet with 0 credits
+  await userRef.collection('wallet').doc('wallet').set({ balance: 0 }, { merge: true });
 });
