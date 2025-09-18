@@ -1,4 +1,4 @@
->// functions/index.ts
+// functions/index.ts
 import * as functions from 'firebase-functions';
 import * as admin from 'firebase-admin';
 import Stripe from 'stripe';
@@ -45,6 +45,27 @@ export const startSession = functions.https.onCall(async (data, context) => {
 // 2. Payments & Entitlements (Stripe)
 // ===============================================================
 
+// Define your Stripe price IDs here
+// IMPORTANT: Replace the discounted price IDs with the actual ones from your Stripe dashboard.
+const priceIdMap = {
+    'price_1PgR0GRxS3M3B7F9h9f9f9f9': { // Basic Plan
+        planName: 'basic',
+        standard: 'price_1PgR0GRxS3M3B7F9h9f9f9f9',
+        discounted: 'price_DISCOUNT_BASIC_REPLACE_ME' // e.g., price for $70
+    },
+    'price_1PgR1ARxS3M3B7F9j5R8fQ4Q': { // Standard Plan
+        planName: 'standard',
+        standard: 'price_1PgR1ARxS3M3B7F9j5R8fQ4Q',
+        discounted: 'price_DISCOUNT_STANDARD_REPLACE_ME' // e.g., price for $200
+    },
+    'price_1PgR2BRxS3M3B7F9k5R8fQ4Q': { // Premium Plan
+        planName: 'premium',
+        standard: 'price_1PgR2BRxS3M3B7F9k5R8fQ4Q',
+        discounted: 'price_DISCOUNT_PREMIUM_REPLACE_ME' // e.g., price for $500
+    }
+};
+
+
 // 2a) Create Stripe Checkout Session
 export const createStripeCheckout = functions.https.onCall(async (data, context) => {
     if (!context.auth) {
@@ -72,18 +93,42 @@ export const createStripeCheckout = functions.https.onCall(async (data, context)
             const existingClaims = user.customClaims || {};
             await admin.auth().setCustomUserClaims(uid, { ...existingClaims, stripeCustomerId });
         }
+        
+        // --- Custom Pricing Logic ---
+        const userCreationTime = new Date(user.metadata.creationTime);
+        const now = new Date();
+        const daysSinceCreation = (now.getTime() - userCreationTime.getTime()) / (1000 * 60 * 60 * 24);
+
+        const planDetails = priceIdMap[priceId as keyof typeof priceIdMap];
+        if (!planDetails) {
+            throw new functions.https.HttpsError('not-found', 'The selected plan does not exist.');
+        }
+
+        let finalPriceId: string;
+
+        if (daysSinceCreation <= 15) {
+            finalPriceId = planDetails.discounted;
+        } else {
+            finalPriceId = planDetails.standard;
+        }
+        
+        if (finalPriceId.includes('REPLACE_ME')) {
+             throw new functions.https.HttpsError('internal', 'The discounted pricing is not configured. Please contact support.');
+        }
+        // --- End of Custom Pricing Logic ---
+
 
         // Create the checkout session
         const session = await stripe.checkout.sessions.create({
             payment_method_types: ['card'],
             mode: mode,
             customer: stripeCustomerId,
-            line_items: [{ price: priceId, quantity: 1 }],
+            line_items: [{ price: finalPriceId, quantity: 1 }],
             success_url: successUrl,
             cancel_url: cancelUrl,
             metadata: {
                 firebaseUID: uid,
-                priceId: priceId,
+                priceId: finalPriceId, // Use the final price ID
             },
         });
 
