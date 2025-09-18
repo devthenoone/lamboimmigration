@@ -45,23 +45,23 @@ export const startSession = functions.https.onCall(async (data, context) => {
 // 2. Payments & Entitlements (Stripe)
 // ===============================================================
 
-// Define your Stripe price IDs here
-// IMPORTANT: Replace the discounted price IDs with the actual ones from your Stripe dashboard.
+// Define your Stripe price and product IDs here
+// IMPORTANT: Replace the product IDs with the actual ones from your Stripe dashboard.
 const priceIdMap = {
     'price_1PgR0GRxS3M3B7F9h9f9f9f9': { // Basic Plan
         planName: 'basic',
-        standard: 'price_1PgR0GRxS3M3B7F9h9f9f9f9',
-        discounted: 'price_DISCOUNT_BASIC_REPLACE_ME' // e.g., price for $70
+        productId: 'prod_REPLACE_ME_BASIC', // e.g., prod_xxxxxxxxxxxxxx
+        discountedPrice: 7000, // $70.00 in cents
     },
     'price_1PgR1ARxS3M3B7F9j5R8fQ4Q': { // Standard Plan
         planName: 'standard',
-        standard: 'price_1PgR1ARxS3M3B7F9j5R8fQ4Q',
-        discounted: 'price_DISCOUNT_STANDARD_REPLACE_ME' // e.g., price for $200
+        productId: 'prod_REPLACE_ME_STANDARD', // e.g., prod_xxxxxxxxxxxxxx
+        discountedPrice: 20000, // $200.00 in cents
     },
     'price_1PgR2BRxS3M3B7F9k5R8fQ4Q': { // Premium Plan
         planName: 'premium',
-        standard: 'price_1PgR2BRxS3M3B7F9k5R8fQ4Q',
-        discounted: 'price_DISCOUNT_PREMIUM_REPLACE_ME' // e.g., price for $500
+        productId: 'prod_REPLACE_ME_PREMIUM', // e.g., prod_xxxxxxxxxxxxxx
+        discountedPrice: 50000, // $500.00 in cents
     }
 };
 
@@ -83,7 +83,6 @@ export const createStripeCheckout = functions.https.onCall(async (data, context)
         const user = await admin.auth().getUser(uid);
         let stripeCustomerId = user.customClaims?.stripeCustomerId;
 
-        // Get or create a Stripe customer
         if (!stripeCustomerId) {
             const customer = await stripe.customers.create({
                 email: user.email,
@@ -104,31 +103,42 @@ export const createStripeCheckout = functions.https.onCall(async (data, context)
             throw new functions.https.HttpsError('not-found', 'The selected plan does not exist.');
         }
 
-        let finalPriceId: string;
+        if (planDetails.productId.includes('REPLACE_ME')) {
+            throw new functions.https.HttpsError('internal', 'The product ID is not configured. Please contact support.');
+        }
+
+        let lineItem;
 
         if (daysSinceCreation <= 15) {
-            finalPriceId = planDetails.discounted;
+            // New user discount
+            lineItem = {
+                price_data: {
+                    currency: 'usd',
+                    product: planDetails.productId,
+                    unit_amount: planDetails.discountedPrice,
+                },
+                quantity: 1,
+            };
         } else {
-            finalPriceId = planDetails.standard;
-        }
-        
-        if (finalPriceId.includes('REPLACE_ME')) {
-             throw new functions.https.HttpsError('internal', 'The discounted pricing is not configured. Please contact support.');
+            // Standard pricing for existing users
+            lineItem = {
+                price: priceId,
+                quantity: 1,
+            };
         }
         // --- End of Custom Pricing Logic ---
-
 
         // Create the checkout session
         const session = await stripe.checkout.sessions.create({
             payment_method_types: ['card'],
             mode: mode,
             customer: stripeCustomerId,
-            line_items: [{ price: finalPriceId, quantity: 1 }],
+            line_items: [lineItem],
             success_url: successUrl,
             cancel_url: cancelUrl,
             metadata: {
                 firebaseUID: uid,
-                priceId: finalPriceId, // Use the final price ID
+                priceId: priceId, // Store the original base priceId for entitlement
             },
         });
 
@@ -192,9 +202,9 @@ export const stripeWebhook = functions.https.onRequest(async (req, res) => {
                 break;
             }
 
-            // Determine the plan/product purchased from the priceId
-            const purchased_price = await stripe.prices.retrieve(priceId_checkout);
-            const plan_nickname = purchased_price.nickname; // e.g., 'basic', 'standard', 'premium'
+            // Determine the plan/product purchased from the base priceId
+             const planDetails_webhook = Object.values(priceIdMap).find(p => Object.keys(priceIdMap).includes(priceId_checkout));
+             const plan_nickname = planDetails_webhook?.planName;
 
             if (session.mode === 'payment' && plan_nickname) {
                 const creditsToAdd = planCredits[plan_nickname.toLowerCase()] || 0;
